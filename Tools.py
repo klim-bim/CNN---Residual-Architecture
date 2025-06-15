@@ -9,6 +9,7 @@ import torchvision.transforms as transforms
 import zipfile
 import os
 import kaggle
+import Protokoll
 
 # Name des Datasets und Zielverzeichnis
 # dataset = "pacificrm/skindiseasedataset"
@@ -24,12 +25,15 @@ def download_and_extract_dataset(dataset, data_dir):
             kaggle.api.authenticate()
             kaggle.api.dataset_download_files(dataset, path=data_dir, unzip=True)
             print("Dataset heruntergeladen und entpackt.")
+            Protokoll.ProtokollHandler.protokolliere("Dataset", "Dataset erfolgreich heruntergeladen und entpackt.")
             return True
         except Exception as e:
             print(f"Fehler beim Herunterladen oder Entpacken: {e}")
+            Protokoll.ProtokollHandler.protokolliere("Dataset", f"Fehler beim Herunterladen oder Entpacken: {e}")
             return False
     else:
         print("Dataset bereits vorhanden.")
+        Protokoll.ProtokollHandler.protokolliere("Dataset", "Dataset bereits vorhanden.")
         return True
     
   
@@ -81,6 +85,7 @@ def train_model(model, optimizer, num_epochs):
             optimizer.step()
             running_loss += loss.item()
         print(f"Epoch [{epoch+1}/{num_epochs}], Loss: {running_loss/len(train_loader):.4f}")
+        Protokoll.ProtokollHandler.protokolliere("Training", f"Epoch [{epoch+1}/{num_epochs}], Loss: {running_loss/len(train_loader):.4f}")
 
 # Modell speichern
 def Speichern(model):
@@ -88,4 +93,6 @@ def Speichern(model):
         os.makedirs('models')
     torch.save(model.state_dict(), 'models/DrSkinner_model.pth')
     print("Modell gespeichert.")
+    Protokoll.ProtokollHandler.protokolliere("Speichern", "Modell erfolgreich gespeichert.")
+    Protokoll.ProtokollHandler.speichere_als_datei()
     return True
