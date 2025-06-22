@@ -3,10 +3,10 @@ import Tools
 # This script initializes a DrSkinner class and starts it, then downloads and extracts a dataset.
 class DrSkinner:
     def __init__(self):
-        print("Dr. Skinner initialisiert.")
+        print("Dr. Skinner Training initialisiert.")
 
     def start(self):
-        print("Dr. Skinner läuft.")
+        print("Dr. Skinner Training läuft.")
 
 if __name__ == "__main__":
     sk = DrSkinner()
@@ -15,10 +15,14 @@ if __name__ == "__main__":
     if Tools.download_and_extract_dataset("pacificrm/skindiseasedataset", "./skindiseasedataset"):
         # Hier wird das neuronale Netz erstellt
         print("Neuronales Netz wird erstellt...")
-        model = Tools.create_neural_network(3) #Schichten 
+
+        # Neuronaler Startwert: Typisch ist ein abnehmender Verlauf (z.B. 512 → 256 → 128 → 64). Letzte Schicht endet mit 8
+        model = Tools.create_neural_network(512) 
         optimizer = Tools.Model_optimieren(model)
+
         Tools.train_model(model, optimizer, 10)
-        # Platzhalter
+
+        # Speichern des trainierten Modells
         if Tools.Speichern(model):
             print("Neuronales Netz erfolgreich gespeichert.")
         else:

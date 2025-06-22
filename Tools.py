@@ -49,22 +49,35 @@ val_data = torchvision.datasets.ImageFolder(root='C:/Users/BanKiBoon/Projekte/Dr
 
 train_loader = DataLoader(train_data, batch_size=32, shuffle=True)
 val_loader = DataLoader(val_data, batch_size=32, shuffle=False)
-
+#liefert die Anzahl der Elemente im Attribut classes des Objekts train_data. Typischerweise ist train_data.classes eine Liste oder ein ähnliches Objekt, das alle Klassen (z.B. Kategorien oder Labels) enthält, die im Trainingsdatensatz vorkommen.
+#Beispiel:
+#Wenn train_data.classes so aussieht:
+#dann ergibt len(train_data.classes) den Wert 3.
 num_classes = len(train_data.classes) 
-input_size = 49152
+# Dynamically determine input size based on a sample image
+sample_img, _ = train_data[0]
+in_features = sample_img.numel()
 
 # Die Methoder Erzeugt ein Neuronales Netz
-def create_neural_network(schichten):
-    Protokoll.ProtokollHandler.protokolliere(PkH, "Neurales Netz", f"Erzeuge ein Neuronales Netz mit {input_size} Eingabeschichten und {num_classes} Ausgabeschichten. Es werden {schichten} Schichten erzeugt")
+def create_neural_network(out_features):
+    Protokoll.ProtokollHandler.protokolliere(PkH, "Neurales Netz", f"Erzeuge ein Neuronales Netz mit {in_features} Eingabeschichten und {num_classes} Ausgabeschichten.")
     layers = []
-    #Für dein Netzwerk mit Bildern der Größe 128x128x3 (also input_size = 49152) 
-    # und num_classes (z.B. 22) die erste Schicht so definieren:
-    layers.append(nn.Linear(input_size, num_classes))
+    # Erste Schicht: in_features anhand der Eingabebildgröße
+    layers.append(nn.Linear(in_features, out_features))
     layers.append(nn.ReLU())
     
-    for _ in range(schichten):
-        layers.append(nn.Linear(num_classes, num_classes))
+    # Typisch ist ein abnehmender Verlauf (z.B. 512 → 256 → 128 → 64).
+    # Dadurch wird die Information schrittweise verdichtet und das Netz kann komplexere, hierarchische Merkmale lernen.
+    # Das hilft oft, Überanpassung zu vermeiden und die Generalisierung zu verbessern.
+    current_neurons = out_features
+    while current_neurons > 8:
+        next_neurons = max(current_neurons // 2, 8)
+        layers.append(nn.Linear(current_neurons, next_neurons))
         layers.append(nn.ReLU())
+        current_neurons = next_neurons
+    
+    # Letzte Schicht: current_neurons -> num_classes
+    layers.append(nn.Linear(current_neurons, num_classes))
 
     model = nn.Sequential(*layers)
     return model
@@ -98,8 +111,10 @@ def train_model(model, optimizer, num_epochs):
 def Speichern(model):
     if not os.path.exists('models'):
         os.makedirs('models')
+
     torch.save(model.state_dict(), 'models/DrSkinner_model.pth')
     print("Modell gespeichert.")
+    
     Protokoll.ProtokollHandler.protokolliere(PkH, "Speichern", "Modell erfolgreich gespeichert.")
     Protokoll.ProtokollHandler.speichere_als_datei(PkH)
     return True
