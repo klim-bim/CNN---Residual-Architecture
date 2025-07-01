@@ -16,11 +16,13 @@ if __name__ == "__main__":
         # Hier wird das neuronale Netz erstellt
         print("Neuronales Netz wird erstellt...")
 
+        device = Tools.get_device()
         # Neuronaler Startwert: Typisch ist ein abnehmender Verlauf (z.B. 512 → 256 → 128 → 64). Letzte Schicht endet mit 8
-        model = Tools.create_neural_network(512) 
+        #model = Tools.create_neural_network(512, device)
+        model = Tools.SkinClassifierCNN().to(device)
         optimizer = Tools.Model_optimieren(model)
 
-        Tools.train_model(model, optimizer, 10)
+        Tools.train_model(model, optimizer, 20, device)
 
         # Speichern des trainierten Modells
         if Tools.Speichern(model):
