@@ -1,5 +1,14 @@
 import datetime
 
+#Methode die ein erzeugtes Objekt dieser Klasse zurückgibt
+_ProtokollHanlder_instance = None
+
+def GetProtokollHandler():
+    global _ProtokollHanlder_instance
+    if _ProtokollHanlder_instance is None:
+        _ProtokollHanlder_instance = ProtokollHandler()
+    return _ProtokollHanlder_instance
+
 class ProtokollHandler:
     def __init__(self):
         self.eintraege = []

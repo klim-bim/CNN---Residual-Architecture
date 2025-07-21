@@ -7,12 +7,18 @@ data_dir = "./skindiseasedataset"
 # Pfad der Trainingsdaten
 train_data_path = "./skindiseasedataset/SkinDisease/SkinDisease/train"
 
-#Pfad der Validierungsdaten
+# Pfad der Validierungsdaten
 val_data_path = "./skindiseasedataset/SkinDisease/SkinDisease/test"
 
-#Transformdata
+# Transformdata
 Resize = 140
 CenterCrop = 128
 RandomRotation = 10
 ColorJitter_brightness = 0.2
 ColorJitter_contrast = 0.2
+
+# loader Daten
+num_epochs = 20
+batch_size = 128
+num_workers = 12
+pin_memory = true

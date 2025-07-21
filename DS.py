@@ -22,7 +22,7 @@ if __name__ == "__main__":
         print("Datenpfade gesetzt.")
 
         # Erstellen der DataLoader
-        train_loader, val_loader = Tools.LoaderErtellen()
+        Tools.LoaderErtellen()
         print("DataLoader erstellt.")
 
         # Hier wird das neuronale Netz erstellt
@@ -34,7 +34,7 @@ if __name__ == "__main__":
         model = Tools.SkinClassifierCNN().to(device)
         optimizer = Tools.Model_optimieren(model)
 
-        Tools.train_model(model, optimizer, 20, device)
+        Tools.train_model(model, optimizer, TomlReader.get_value("num_epochs"), device)
 
         # Speichern des trainierten Modells
         if Tools.Speichern(model):

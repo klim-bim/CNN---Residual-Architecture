@@ -6,17 +6,16 @@ import torch.optim as optim
 import torchvision
 import torchvision.transforms as transforms
 
-import zipfile
 import os
 import kaggle
 import Protokoll
 import time
 import TomlReader
 
-PkH = Protokoll.ProtokollHandler()
+PkH = Protokoll.GetProtokollHandler()
 train_data = None
 val_data = None
-transform = None
+Trans_Form = None
 train_loader = None
 val_loader = None
 
@@ -42,31 +41,37 @@ def download_and_extract_dataset(dataset, data_dir):
         return True
     
 def TransformErstellen():
+    TomlLeser = TomlReader.GetTomlReader()
     # Hier wird die Transformation für die Bilder erstellt
-    transform = transforms.Compose([
-        transforms.Resize(TomlReader.GetTomlReader().get_value("Resize")),
-        transforms.CenterCrop(TomlReader.GetTomlReader().get_value("CenterCrop")),
+    global Trans_Form
+    Trans_Form = transforms.Compose([
+        transforms.Resize(TomlLeser.get_value("Resize")),
+        transforms.CenterCrop(TomlLeser.get_value("CenterCrop")),
         transforms.RandomHorizontalFlip(),
-        transforms.RandomRotation(TomlReader.GetTomlReader().get_value("RandomRotation")),
-        transforms.ColorJitter(brightness=0.2, contrast=0.2),
+        transforms.RandomRotation(TomlLeser.get_value("RandomRotation")),
+        transforms.ColorJitter(TomlLeser.get_value("ColorJitter_brightness"), TomlLeser.get_value("ColorJitter_contrast")),
         transforms.ToTensor()
     ])
-    return transform
+    return Trans_Form
   
 def DatapfadeSetzen():
     #was eine blödsinnige Syntax 
-    global train_data, val_data, transform
-    train_path = TomlReader.GetTomlReader().get_value("train_data_path")
-    val_path = TomlReader.GetTomlReader().get_value("val_data_path")
-    train_data = torchvision.datasets.ImageFolder(root=train_path, transform=transform)
-    val_data = torchvision.datasets.ImageFolder(root=val_path, transform=transform)
+    global train_data, val_data
+    TomlLeser = TomlReader.GetTomlReader()
+    train_path = TomlLeser.get_value("train_data_path")
+    val_path = TomlLeser.get_value("val_data_path")
+    train_data = torchvision.datasets.ImageFolder(root=train_path, transform=Trans_Form)
+    val_data = torchvision.datasets.ImageFolder(root=val_path, transform=Trans_Form)
 
 def LoaderErtellen():
     global train_loader, val_loader
+    TomlLeser = TomlReader.GetTomlReader()
+    BätchZeis = TomlLeser.get_value("batch_size")
+    NumWorkers = TomlLeser.get_value("num_workers")
+    PinMemory = TomlLeser.get_value("pin_memory")
     # Erstellen der DataLoader für Training und Validierung
-    train_loader = DataLoader(train_data, batch_size=128, shuffle=True, num_workers=12, pin_memory=True)
-    val_loader = DataLoader(val_data, batch_size=128, shuffle=False, num_workers=12, pin_memory=True)
-    return train_loader, val_loader
+    train_loader = DataLoader(train_data, batch_size=BätchZeis, shuffle=True, num_workers=NumWorkers, pin_memory=PinMemory)
+    val_loader = DataLoader(val_data, batch_size=BätchZeis, shuffle=False, num_workers=NumWorkers, pin_memory=PinMemory)
 
 # Die Klasse erzeugt ein Neuronales Netz
 class SkinClassifierCNN(nn.Module):
@@ -120,7 +125,6 @@ class SkinClassifierCNN(nn.Module):
         x = self.pool3(self.relu(self.bn3(self.conv3(x))))
         x = self.pool4(self.relu(self.bn4(self.conv4(x))))
 
-
         x = x.view(x.size(0), -1)
 
         x = self.relu(self.fc1(x))
@@ -133,24 +137,20 @@ class SkinClassifierCNN(nn.Module):
 def get_device():
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-
-# Verlustfunktion und Optimizer
-criterion = nn.CrossEntropyLoss()  # Für Mehrklassen-Klassifikation. Erwartet Labels als Ganzzahlen (0, 1, ..., num_classes-1)
-# criterion = nn.BCELoss()  # Für binäre Klassifikation. Erwartet Labels als Float (0.0 oder 1.0)
-
 def Model_optimieren(model):
     # Hier wird der Optimizer erstellt
     optimizer = optim.Adam(model.parameters(), lr=0.00001)
     return optimizer
 
-
 # Training
 def train_model(model, optimizer, num_epochs, device):
-
     start_time = time.time()
 
+    # Verlustfunktion und Optimizer
+    criterion = nn.CrossEntropyLoss()  # Für Mehrklassen-Klassifikation. Erwartet Labels als Ganzzahlen (0, 1, ..., num_classes-1)
+    # criterion = nn.BCELoss()  # Für binäre Klassifikation. Erwartet Labels als Float (0.0 oder 1.0)
+
     for epoch in range(num_epochs):
-        
         model.train()
         running_loss = 0.0
         correct = 0
@@ -210,9 +210,7 @@ def train_model(model, optimizer, num_epochs, device):
               f"Val Accuracy: {val_accuracy:.2f}% "
               f"Zeit: {elapsed:.2f} s")
            
-
         Protokoll.ProtokollHandler.protokolliere(PkH, "Training", f"Epoch [{epoch+1}/{num_epochs}], Train Loss: {running_loss/len(train_loader):.4f}, Train Accuracy: {train_accuracy:.2f}%, Val Loss: {val_loss:.4f}, Val Accuracy: {val_accuracy:.2f}%")
-
 
 # Modell speichern
 def Speichern(model):
