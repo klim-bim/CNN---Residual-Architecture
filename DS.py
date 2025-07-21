@@ -1,4 +1,5 @@
 import Tools
+import TomlReader
 
 # This script initializes a DrSkinner class and starts it, then downloads and extracts a dataset.
 class DrSkinner:
@@ -12,7 +13,18 @@ if __name__ == "__main__":
     sk = DrSkinner()
     sk.start()
 
-    if Tools.download_and_extract_dataset("pacificrm/skindiseasedataset", "./skindiseasedataset"):
+    #Instanz TomlReader
+    TomlReader = TomlReader.GetTomlReader()
+
+    if Tools.download_and_extract_dataset(TomlReader.get_dataset_path(), TomlReader.get_data_dir()):
+        # Setzen der Datenpfade
+        Tools.DatapfadeSetzen()
+        print("Datenpfade gesetzt.")
+
+        # Erstellen der DataLoader
+        train_loader, val_loader = Tools.LoaderErtellen()
+        print("DataLoader erstellt.")
+
         # Hier wird das neuronale Netz erstellt
         print("Neuronales Netz wird erstellt...")
 

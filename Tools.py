@@ -11,11 +11,14 @@ import os
 import kaggle
 import Protokoll
 import time
+import TomlReader
 
-# Name des Datasets und Zielverzeichnis
-# dataset = "pacificrm/skindiseasedataset"
-# data_dir = "./skindiseasedataset"
 PkH = Protokoll.ProtokollHandler()
+train_data = None
+val_data = None
+transform = None
+train_loader = None
+val_loader = None
 
 # Funktion zum Herunterladen und Entpacken des Datasets
 # Gibt true zurück, wenn das Dataset erfolgreich heruntergeladen und entpackt wurde oder bereist vorhanden ist, andernfalls false.
@@ -38,33 +41,34 @@ def download_and_extract_dataset(dataset, data_dir):
         Protokoll.ProtokollHandler.protokolliere(PkH, "Dataset", "Dataset bereits vorhanden.")
         return True
     
+def TransformErstellen():
+    # Hier wird die Transformation für die Bilder erstellt
+    transform = transforms.Compose([
+        transforms.Resize(TomlReader.GetTomlReader().get_value("Resize")),
+        transforms.CenterCrop(TomlReader.GetTomlReader().get_value("CenterCrop")),
+        transforms.RandomHorizontalFlip(),
+        transforms.RandomRotation(TomlReader.GetTomlReader().get_value("RandomRotation")),
+        transforms.ColorJitter(brightness=0.2, contrast=0.2),
+        transforms.ToTensor()
+    ])
+    return transform
   
-# Datenvorbereitung
-transform = transforms.Compose([
-    transforms.Resize(140),
-    transforms.CenterCrop(128),
-    transforms.RandomHorizontalFlip(),
-    transforms.RandomRotation(10),
-    transforms.ColorJitter(brightness=0.2, contrast=0.2),
-    transforms.ToTensor()
-])
+def DatapfadeSetzen():
+    #was eine blödsinnige Syntax 
+    global train_data, val_data, transform
+    train_path = TomlReader.GetTomlReader().get_value("train_data_path")
+    val_path = TomlReader.GetTomlReader().get_value("val_data_path")
+    train_data = torchvision.datasets.ImageFolder(root=train_path, transform=transform)
+    val_data = torchvision.datasets.ImageFolder(root=val_path, transform=transform)
 
-train_data = torchvision.datasets.ImageFolder(root=r'C:\Users\stelg\OneDrive\Privat\techlabs\techlabs\Projekte\Dr.-Skinner-Andre\SkinDisease\SkinDisease\train', transform=transform)
-val_data = torchvision.datasets.ImageFolder(root=r'C:\Users\stelg\OneDrive\Privat\techlabs\techlabs\Projekte\Dr.-Skinner-Andre\SkinDisease\SkinDisease\test', transform=transform)
-
-train_loader = DataLoader(train_data, batch_size=128, shuffle=True, num_workers=12, pin_memory=True)
-val_loader = DataLoader(val_data, batch_size=128, shuffle=False, num_workers=12, pin_memory=True)
-#liefert die Anzahl der Elemente im Attribut classes des Objekts train_data. Typischerweise ist train_data.classes eine Liste oder ein ähnliches Objekt, das alle Klassen (z.B. Kategorien oder Labels) enthält, die im Trainingsdatensatz vorkommen.
-#Beispiel:
-#Wenn train_data.classes so aussieht:
-#dann ergibt len(train_data.classes) den Wert 3.
-num_classes = len(train_data.classes) 
-# Dynamically determine input size based on a sample image
-sample_img, _ = train_data[0]
-in_features = sample_img.numel()
+def LoaderErtellen():
+    global train_loader, val_loader
+    # Erstellen der DataLoader für Training und Validierung
+    train_loader = DataLoader(train_data, batch_size=128, shuffle=True, num_workers=12, pin_memory=True)
+    val_loader = DataLoader(val_data, batch_size=128, shuffle=False, num_workers=12, pin_memory=True)
+    return train_loader, val_loader
 
 # Die Klasse erzeugt ein Neuronales Netz
-
 class SkinClassifierCNN(nn.Module):
     def __init__(self):
         super().__init__()

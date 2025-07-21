@@ -1,0 +1,18 @@
+# datasetpfad Kaggle  "pacificrm/skindiseasedataset"
+dataset_path = "pacificrm/skindiseasedataset"
+
+# Datenordner lokal data_dir = "./skindiseasedataset"
+data_dir = "./skindiseasedataset"
+
+# Pfad der Trainingsdaten
+train_data_path = "./skindiseasedataset/SkinDisease/SkinDisease/train"
+
+#Pfad der Validierungsdaten
+val_data_path = "./skindiseasedataset/SkinDisease/SkinDisease/test"
+
+#Transformdata
+Resize = 140
+CenterCrop = 128
+RandomRotation = 10
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
