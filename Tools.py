@@ -64,7 +64,7 @@ def DatapfadeSetzen():
     val_data = torchvision.datasets.ImageFolder(root=val_path, transform=Trans_Form)
 
 def LoaderErtellen():
-    global train_loader, val_loader
+    global train_loader, val_loader, train_data, val_data
     TomlLeser = TomlReader.GetTomlReader()
     BätchZeis = TomlLeser.get_value("batch_size")
     NumWorkers = TomlLeser.get_value("num_workers")

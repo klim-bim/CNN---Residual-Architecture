@@ -17,6 +17,10 @@ if __name__ == "__main__":
     TomlReader = TomlReader.GetTomlReader()
 
     if Tools.download_and_extract_dataset(TomlReader.get_dataset_path(), TomlReader.get_data_dir()):
+        # Bildaufbereitung
+        Tools.TransformErstellen()
+        print("Bildtransformation erstellt.")
+        
         # Setzen der Datenpfade
         Tools.DatapfadeSetzen()
         print("Datenpfade gesetzt.")
