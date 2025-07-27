@@ -1,5 +1,6 @@
 import Tools
 import TomlReader
+import train
 
 # This script initializes a DrSkinner class and starts it, then downloads and extracts a dataset.
 class DrSkinner:
@@ -16,32 +17,39 @@ if __name__ == "__main__":
     #Instanz TomlReader
     TomlReader = TomlReader.GetTomlReader()
 
-    if Tools.download_and_extract_dataset(TomlReader.get_dataset_path(), TomlReader.get_data_dir()):
-        # Bildaufbereitung
-        Tools.TransformErstellen()
-        print("Bildtransformation erstellt.")
-        
-        # Setzen der Datenpfade
-        Tools.DatapfadeSetzen()
-        print("Datenpfade gesetzt.")
+    if TomlReader.get_value("VortrainiertesModell"):
+        print("Vortrainiertes Modell wird verwendet.")
 
-        # Erstellen der DataLoader
-        Tools.LoaderErtellen()
-        print("DataLoader erstellt.")
+        train.train()
+    else:
+        print("Eigentraining wird durchgeführt.")
 
-        # Hier wird das neuronale Netz erstellt
-        print("Neuronales Netz wird erstellt...")
+        if Tools.download_and_extract_dataset(TomlReader.get_dataset_path(), TomlReader.get_data_dir()):
+            # Bildaufbereitung
+            Tools.TransformErstellen()
+            print("Bildtransformation erstellt.")
+            
+            # Setzen der Datenpfade
+            Tools.DatapfadeSetzen()
+            print("Datenpfade gesetzt.")
 
-        device = Tools.get_device()
-        # Neuronaler Startwert: Typisch ist ein abnehmender Verlauf (z.B. 512 → 256 → 128 → 64). Letzte Schicht endet mit 8
-        #model = Tools.create_neural_network(512, device)
-        model = Tools.SkinClassifierCNN().to(device)
-        Tools.Model_optimieren(model)
+            # Erstellen der DataLoader
+            Tools.LoaderErtellen()
+            print("DataLoader erstellt.")
 
-        Tools.train_model(model, TomlReader.get_value("num_epochs"), device)
+            # Hier wird das neuronale Netz erstellt
+            print("Neuronales Netz wird erstellt...")
 
-        # Speichern des trainierten Modells
-        if Tools.Speichern(model):
-            print("Neuronales Netz erfolgreich gespeichert.")
-        else:
-            print("Fehler beim Speichern des neuronalen Netzes.")
+            device = Tools.get_device()
+            # Neuronaler Startwert: Typisch ist ein abnehmender Verlauf (z.B. 512 → 256 → 128 → 64). Letzte Schicht endet mit 8
+            #model = Tools.create_neural_network(512, device)
+            model = Tools.SkinClassifierCNN().to(device)
+            Tools.Model_optimieren(model)
+
+            Tools.train_model(model, TomlReader.get_value("num_epochs"), device)
+
+            # Speichern des trainierten Modells
+            if Tools.Speichern(model):
+                print("Neuronales Netz erfolgreich gespeichert.")
+            else:
+                print("Fehler beim Speichern des neuronalen Netzes.")

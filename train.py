@@ -3,6 +3,7 @@ import torch.nn as nn
 from torchvision import datasets, transforms, models
 from torch.utils.data import DataLoader
 # import typer
+import TomlReader
 from pathlib import Path
 # import mlflow
 # import mlflow.pytorch
@@ -11,15 +12,16 @@ from pathlib import Path
 
 # @app.command()
 def train(
-    data_dir: str = "processed_images",
-    epochs: int = 10,
-    lr: float = 0.001,
+    data_dir: str = TomlReader.GetTomlReader().get_data_dir(),
+    epochs: int = TomlReader.GetTomlReader().get_value("num_epochs"),
+    lr: float = TomlReader.GetTomlReader().get_value("learning_rate"),
     batch_size: int = 32,
-    model_out: str = "models/resnet_model.pt",
+    model_out: str = TomlReader.GetTomlReader().get_value("Modelpfad"),
     log_mlflow: bool = True,
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     # typer.echo(f"Training on device: {device}")
+    print(f"Training on device: {device}")
 
     data_path = Path(data_dir)
 
@@ -36,6 +38,7 @@ def train(
     dataloader = DataLoader(dataset, batch_size=batch_size, shuffle=True)
     num_classes = len(dataset.classes)
     # typer.echo(f"Detected classes: {dataset.classes}")
+    print(f"Detected classes: {dataset.classes}")
 
     # Model: ResNet18
     model = models.resnet18(pretrained=True)
@@ -57,10 +60,13 @@ def train(
 
     # Training
     model.train()
+
+    print("Starting training...")
     for epoch in range(epochs):
         total_loss = 0.0
         correct = 0
         total = 0
+
         for images, labels in dataloader:
             images, labels = images.to(device), labels.to(device)
 
@@ -79,6 +85,7 @@ def train(
         acc = correct / total
         avg_loss = total_loss / total
         # typer.echo(f"Epoch [{epoch+1}/{epochs}] - Loss: {avg_loss:.4f} - Acc: {acc:.4f}")
+        print(f"Epoch [{epoch+1}/{epochs}] - Loss: {avg_loss:.4f} - Acc: {acc:.4f}")
 
         # if log_mlflow:
         #     mlflow.log_metric("loss", avg_loss, step=epoch)
