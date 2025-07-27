@@ -1,14 +1,18 @@
 # datasetpfad Kaggle  "pacificrm/skindiseasedataset"
-dataset_path = "pacificrm/skindiseasedataset"
+# dataset_path = "pacificrm/skindiseasedataset" # Variante 1
+dataset_path = "ascanipek/skin-diseases" # Variante 2:  Accuracy: 58.38% zu erwarten
 
 # Datenordner lokal data_dir = "./skindiseasedataset"
-data_dir = "./skindiseasedataset"
+# data_dir = "./skindiseasedataset" # Variante 1
+data_dir = "./ascanipek_skindiseasedataset"
 
 # Pfad der Trainingsdaten
-train_data_path = "./skindiseasedataset/SkinDisease/SkinDisease/train"
+# train_data_path = "./skindiseasedataset/SkinDisease/SkinDisease/train" # Variante 1
+train_data_path = "./ascanipek_skindiseasedataset/kaggle/train"
 
 # Pfad der Validierungsdaten
-val_data_path = "./skindiseasedataset/SkinDisease/SkinDisease/test"
+# val_data_path = "./skindiseasedataset/SkinDisease/SkinDisease/test" # Variante 1
+val_data_path = "./ascanipek_skindiseasedataset/kaggle/test"
 
 # Transformdata
 Resize = 140
