@@ -26,3 +26,6 @@ num_epochs = 20
 batch_size = 128
 num_workers = 12
 pin_memory = true
+
+# Modelloptimierung
+learning_rate = 0.00001

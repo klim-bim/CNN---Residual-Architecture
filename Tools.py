@@ -18,6 +18,7 @@ val_data = None
 Trans_Form = None
 train_loader = None
 val_loader = None
+optimizer = None
 
 # Funktion zum Herunterladen und Entpacken des Datasets
 # Gibt true zurück, wenn das Dataset erfolgreich heruntergeladen und entpackt wurde oder bereist vorhanden ist, andernfalls false.
@@ -42,7 +43,8 @@ def download_and_extract_dataset(dataset, data_dir):
     
 def TransformErstellen():
     TomlLeser = TomlReader.GetTomlReader()
-    # Hier wird die Transformation für die Bilder erstellt
+    # Hier wird die Transformation für die Bilder erstellt. Die Anzahl der Bilder bleibt dabei identisch.
+    # Mit jeder Epoche wird hier also quasi ein "neues" Bild erstellt, da die Transformationen zufällig sind.
     global Trans_Form
     Trans_Form = transforms.Compose([
         transforms.Resize(TomlLeser.get_value("Resize")),
@@ -139,12 +141,15 @@ def get_device():
 
 def Model_optimieren(model):
     # Hier wird der Optimizer erstellt
-    optimizer = optim.Adam(model.parameters(), lr=0.00001)
+    global optimizer, TomlReader
+    # Zu kleine Lernraten können das Training sehr langsam machen, zu hohe dagegen instabil. lr = 0.00001 ist ein guter Startwert.
+    optimizer = optim.Adam(model.parameters(), lr=TomlReader.GetTomlReader().get_value("learning_rate"))
     return optimizer
 
 # Training
-def train_model(model, optimizer, num_epochs, device):
+def train_model(model, num_epochs, device):
     start_time = time.time()
+    global train_loader, val_loader, optimizer
 
     # Verlustfunktion und Optimizer
     criterion = nn.CrossEntropyLoss()  # Für Mehrklassen-Klassifikation. Erwartet Labels als Ganzzahlen (0, 1, ..., num_classes-1)
