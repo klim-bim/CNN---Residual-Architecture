@@ -31,6 +31,19 @@ class TomlReader:
             print(f"Schlüssel '{key}' nicht gefunden.")
             return None
 
+    # Zu Schreiben des Wertes in eine Schlüssel
+    def set_value(self, key, value):
+        if self.config is not None:
+            self.config[key] = value
+            try:
+                with open(self.file_path, 'w') as f:
+                    toml.dump(self.config, f)
+                print(f"Wert für '{key}' erfolgreich gesetzt.")
+            except Exception as e:
+                print(f"Fehler beim Schreiben in die TOML-Datei: {e}")
+        else:
+            print("Konfiguration ist nicht geladen.")
+
     # Liest den dataset_path aus der Konfiguration
     def get_dataset_path(self):
         return self.get_value("dataset_path")

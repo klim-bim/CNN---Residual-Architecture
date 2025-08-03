@@ -1,0 +1,22 @@
+[2025-08-02 10:30:44] [Dataset] Dataset bereits vorhanden.
+[2025-08-02 10:35:47] [Training] Epoch [1/20], Train Loss: 2.5548, Train Accuracy: 30.45%, Val Loss: 3.0584, Val Accuracy: 12.35%
+[2025-08-02 10:40:48] [Training] Epoch [2/20], Train Loss: 2.1640, Train Accuracy: 38.06%, Val Loss: 3.0934, Val Accuracy: 14.88%
+[2025-08-02 10:45:59] [Training] Epoch [3/20], Train Loss: 2.0784, Train Accuracy: 39.90%, Val Loss: 3.0616, Val Accuracy: 15.52%
+[2025-08-02 10:51:09] [Training] Epoch [4/20], Train Loss: 2.0297, Train Accuracy: 41.24%, Val Loss: 3.0377, Val Accuracy: 15.46%
+[2025-08-02 10:56:19] [Training] Epoch [5/20], Train Loss: 1.9885, Train Accuracy: 42.27%, Val Loss: 3.0175, Val Accuracy: 16.49%
+[2025-08-02 11:01:32] [Training] Epoch [6/20], Train Loss: 1.9616, Train Accuracy: 43.03%, Val Loss: 3.0004, Val Accuracy: 16.95%
+[2025-08-02 11:06:42] [Training] Epoch [7/20], Train Loss: 1.9315, Train Accuracy: 43.83%, Val Loss: 2.9891, Val Accuracy: 17.66%
+[2025-08-02 11:11:52] [Training] Epoch [8/20], Train Loss: 1.9171, Train Accuracy: 44.17%, Val Loss: 2.9628, Val Accuracy: 18.76%
+[2025-08-02 11:17:07] [Training] Epoch [9/20], Train Loss: 1.8971, Train Accuracy: 44.51%, Val Loss: 2.9339, Val Accuracy: 18.37%
+[2025-08-02 11:22:19] [Training] Epoch [10/20], Train Loss: 1.8817, Train Accuracy: 45.11%, Val Loss: 2.9384, Val Accuracy: 18.11%
+[2025-08-02 11:27:29] [Training] Epoch [11/20], Train Loss: 1.8630, Train Accuracy: 45.78%, Val Loss: 2.9087, Val Accuracy: 19.15%
+[2025-08-02 11:32:40] [Training] Epoch [12/20], Train Loss: 1.8477, Train Accuracy: 46.25%, Val Loss: 2.8730, Val Accuracy: 19.79%
+[2025-08-02 11:37:53] [Training] Epoch [13/20], Train Loss: 1.8317, Train Accuracy: 46.51%, Val Loss: 2.8865, Val Accuracy: 19.53%
+[2025-08-02 11:43:13] [Training] Epoch [14/20], Train Loss: 1.8194, Train Accuracy: 46.96%, Val Loss: 2.8611, Val Accuracy: 20.63%
+[2025-08-02 11:48:26] [Training] Epoch [15/20], Train Loss: 1.8118, Train Accuracy: 47.08%, Val Loss: 2.8443, Val Accuracy: 19.86%
+[2025-08-02 11:53:39] [Training] Epoch [16/20], Train Loss: 1.8020, Train Accuracy: 47.49%, Val Loss: 2.8336, Val Accuracy: 20.38%
+[2025-08-02 11:58:56] [Training] Epoch [17/20], Train Loss: 1.7916, Train Accuracy: 47.77%, Val Loss: 2.8525, Val Accuracy: 20.70%
+[2025-08-02 12:04:07] [Training] Epoch [18/20], Train Loss: 1.7807, Train Accuracy: 48.24%, Val Loss: 2.8148, Val Accuracy: 21.02%
+[2025-08-02 12:09:18] [Training] Epoch [19/20], Train Loss: 1.7702, Train Accuracy: 48.13%, Val Loss: 2.7908, Val Accuracy: 19.73%
+[2025-08-02 12:14:30] [Training] Epoch [20/20], Train Loss: 1.7680, Train Accuracy: 48.25%, Val Loss: 2.7810, Val Accuracy: 20.63%
+[2025-08-02 12:14:30] [Speichern] Modell erfolgreich gespeichert.

@@ -22,6 +22,7 @@ optimizer = None
 
 # Funktion zum Herunterladen und Entpacken des Datasets
 # Gibt true zurück, wenn das Dataset erfolgreich heruntergeladen und entpackt wurde oder bereist vorhanden ist, andernfalls false.
+# TODO: anpassen für eigene Datasets
 def download_and_extract_dataset(dataset, data_dir):
     # Prüfen, ob das Dataset bereits existiert
     if not os.path.exists(data_dir):
@@ -222,7 +223,7 @@ def Speichern(model):
     if not os.path.exists('models'):
         os.makedirs('models')
 
-    torch.save(model.state_dict(), 'models/DrSkinner_model.pth')
+    torch.save(model.state_dict(), TomlReader.GetTomlReader().get_value("Modelpfad_ausgehend"))
     print("Modell gespeichert.")
     
     Protokoll.ProtokollHandler.protokolliere(PkH, "Speichern", "Modell erfolgreich gespeichert.")

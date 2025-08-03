@@ -15,8 +15,8 @@ def train(
     data_dir: str = TomlReader.GetTomlReader().get_data_dir(),
     epochs: int = TomlReader.GetTomlReader().get_value("num_epochs"),
     lr: float = TomlReader.GetTomlReader().get_value("learning_rate"),
-    batch_size: int = 32,
-    model_out: str = TomlReader.GetTomlReader().get_value("Modelpfad"),
+    batch_size: int = TomlReader.GetTomlReader().get_value("batch_size"),
+    model_out: str = TomlReader.GetTomlReader().get_value("Modelpfad_ausgehend"),
     log_mlflow: bool = True,
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

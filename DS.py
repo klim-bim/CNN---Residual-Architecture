@@ -1,6 +1,7 @@
 import Tools
 import TomlReader
-import train
+import VortrainiertesModell
+import WasserzeichenRemovelAi
 
 # This script initializes a DrSkinner class and starts it, then downloads and extracts a dataset.
 class DrSkinner:
@@ -17,10 +18,16 @@ if __name__ == "__main__":
     #Instanz TomlReader
     TomlReader = TomlReader.GetTomlReader()
 
+    if TomlReader.get_value("EntferneWasserzeichen"):
+        print("Wasserzeichen werden entfernt...")
+
+        # Wasserzeichen entfernen
+        WasserzeichenRemovelAi.GetWasserzeichenEntferner().StartRemoval()
+
     if TomlReader.get_value("VortrainiertesModell"):
         print("Vortrainiertes Modell wird verwendet.")
 
-        train.train()
+        VortrainiertesModell.train()
     else:
         print("Eigentraining wird durchgeführt.")
 
