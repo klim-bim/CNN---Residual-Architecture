@@ -1,0 +1,1569 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 1208
+========================================
+
+
+--- TRAINING ---
+
+12:09:47 Epoch [1/200], Train Loss: 2.2670, Train Acc: 16.61%, Val Loss: 2.2109, Val Acc: 17.76%, Zeit: 42.38s LR: 0.00015999999999999999
+
+
+--- TRAININGSPARAMETER ---
+
+12:09:47 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:10:01 Epoch [2/200], Train Loss: 2.2299, Train Acc: 19.28%, Val Loss: 2.2250, Val Acc: 19.61%, Zeit: 13.82s LR: 0.000245
+
+
+--- TRAININGSPARAMETER ---
+
+12:10:01 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:10:14 Epoch [3/200], Train Loss: 2.1997, Train Acc: 20.65%, Val Loss: 2.1889, Val Acc: 19.25%, Zeit: 13.80s LR: 0.00033
+
+
+--- TRAININGSPARAMETER ---
+
+12:10:14 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:10:28 Epoch [4/200], Train Loss: 2.1869, Train Acc: 20.83%, Val Loss: 2.1787, Val Acc: 19.01%, Zeit: 13.75s LR: 0.000415
+
+
+--- TRAININGSPARAMETER ---
+
+12:10:28 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:10:42 Epoch [5/200], Train Loss: 2.1577, Train Acc: 22.31%, Val Loss: 2.1143, Val Acc: 23.54%, Zeit: 13.84s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:10:42 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:10:56 Epoch [6/200], Train Loss: 2.1284, Train Acc: 24.45%, Val Loss: 2.1923, Val Acc: 20.02%, Zeit: 13.91s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:10:56 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:11:10 Epoch [7/200], Train Loss: 2.0957, Train Acc: 24.97%, Val Loss: 2.0585, Val Acc: 26.34%, Zeit: 13.82s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:11:10 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:11:24 Epoch [8/200], Train Loss: 2.0598, Train Acc: 27.03%, Val Loss: 2.0033, Val Acc: 29.98%, Zeit: 13.82s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:11:24 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:11:37 Epoch [9/200], Train Loss: 2.0370, Train Acc: 27.92%, Val Loss: 2.0507, Val Acc: 27.06%, Zeit: 13.84s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:11:37 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:11:51 Epoch [10/200], Train Loss: 2.0093, Train Acc: 29.82%, Val Loss: 1.9638, Val Acc: 32.12%, Zeit: 13.94s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:11:51 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:12:05 Epoch [11/200], Train Loss: 2.0005, Train Acc: 29.68%, Val Loss: 1.9717, Val Acc: 31.23%, Zeit: 13.87s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:12:05 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:12:19 Epoch [12/200], Train Loss: 1.9735, Train Acc: 30.80%, Val Loss: 1.9471, Val Acc: 33.97%, Zeit: 13.84s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:12:19 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:12:33 Epoch [13/200], Train Loss: 1.9415, Train Acc: 32.35%, Val Loss: 1.9395, Val Acc: 33.43%, Zeit: 13.91s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:12:33 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:12:47 Epoch [14/200], Train Loss: 1.9268, Train Acc: 34.50%, Val Loss: 1.9513, Val Acc: 33.67%, Zeit: 13.88s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:12:47 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:13:01 Epoch [15/200], Train Loss: 1.9006, Train Acc: 35.42%, Val Loss: 1.8792, Val Acc: 34.62%, Zeit: 13.92s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:13:01 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:13:15 Epoch [16/200], Train Loss: 1.8992, Train Acc: 35.05%, Val Loss: 1.8631, Val Acc: 36.05%, Zeit: 13.89s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:13:15 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:13:29 Epoch [17/200], Train Loss: 1.8764, Train Acc: 36.03%, Val Loss: 1.8847, Val Acc: 35.10%, Zeit: 13.91s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:13:29 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:13:42 Epoch [18/200], Train Loss: 1.8641, Train Acc: 36.60%, Val Loss: 1.8968, Val Acc: 35.82%, Zeit: 13.89s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:13:42 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:13:56 Epoch [19/200], Train Loss: 1.8257, Train Acc: 38.94%, Val Loss: 1.9200, Val Acc: 34.51%, Zeit: 13.87s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:13:56 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:14:10 Epoch [20/200], Train Loss: 1.8408, Train Acc: 37.25%, Val Loss: 1.8623, Val Acc: 35.10%, Zeit: 13.84s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:14:10 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:14:24 Epoch [21/200], Train Loss: 1.7985, Train Acc: 39.46%, Val Loss: 1.8533, Val Acc: 36.47%, Zeit: 13.87s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:14:24 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:14:38 Epoch [22/200], Train Loss: 1.7713, Train Acc: 40.69%, Val Loss: 1.8807, Val Acc: 38.26%, Zeit: 13.80s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:14:38 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:14:52 Epoch [23/200], Train Loss: 1.7756, Train Acc: 40.71%, Val Loss: 1.8468, Val Acc: 36.23%, Zeit: 13.85s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:14:52 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:15:06 Epoch [24/200], Train Loss: 1.7705, Train Acc: 41.63%, Val Loss: 1.7633, Val Acc: 41.84%, Zeit: 14.03s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:15:06 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:15:20 Epoch [25/200], Train Loss: 1.7358, Train Acc: 42.27%, Val Loss: 1.9048, Val Acc: 36.95%, Zeit: 14.06s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:15:20 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:15:34 Epoch [26/200], Train Loss: 1.7284, Train Acc: 43.23%, Val Loss: 1.8457, Val Acc: 39.39%, Zeit: 14.15s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:15:34 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:15:48 Epoch [27/200], Train Loss: 1.7092, Train Acc: 43.61%, Val Loss: 1.7731, Val Acc: 41.60%, Zeit: 13.99s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:15:48 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:16:02 Epoch [28/200], Train Loss: 1.6827, Train Acc: 45.33%, Val Loss: 1.8022, Val Acc: 39.09%, Zeit: 13.98s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:16:02 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:16:16 Epoch [29/200], Train Loss: 1.6654, Train Acc: 46.71%, Val Loss: 1.7251, Val Acc: 42.67%, Zeit: 13.85s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:16:16 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
+12:16:30 Epoch [30/200], Train Loss: 1.6507, Train Acc: 46.58%, Val Loss: 1.6831, Val Acc: 44.40%, Zeit: 13.91s LR: 0.0005
+
+
+--- TRAININGSPARAMETER ---
+
+12:16:30 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 20
+RandomAffine_degrees = 20
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 200
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.4
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 0.0015
+label_smoothing=0.08
+
