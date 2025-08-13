@@ -1,5 +1,7 @@
 import datetime
 import os
+import dataset
+import Tools
 
 #Methode die ein erzeugtes Objekt dieser Klasse zurückgibt
 _ProtokollHanlder_instance = None
@@ -31,10 +33,28 @@ class ProtokollHandler:
         title = (f"\n\n{section}\n")
         self.eintraege.append(title)
 
+
+    def protokoll_footer(self):
+        # Anhängen der genutzten Trainingsparameter ans Protokoll
+        pfad_konfig = os.path.join(os.path.dirname(__file__), "Konfig.toml")
+        with open(pfad_konfig, "r", encoding="utf-8") as f:
+            toml_content = f.read()
+
+        self.protokolliere(
+            f"\nAnzahl trainierter Klassen = {dataset.class_finder()[1]}\n" +
+            f"\nAnzahl trainierter Bilder = {dataset.class_finder()[2]}\n" +
+            toml_content +
+            f"\n\n--- DATENSATZ ---\n" +
+            f"\n{dataset.class_finder()[0]}"
+            
+            )
+
+
     def protokolliere(self, nachricht):
         zeitstempel = datetime.datetime.now().strftime("%H:%M:%S")
         eintrag = f"{zeitstempel} {nachricht}"
         self.eintraege.append(eintrag)
+
 
     def speichere_als_datei(self, dateiname=None):
 
@@ -50,15 +70,4 @@ class ProtokollHandler:
         with open(path, "w", encoding="utf-8") as f:
             for eintrag in self.eintraege:
                 f.write(eintrag + "\n")
-        
-
-
-# Beispielnutzung:
-# if __name__ == "__main__":
-#     protokoll = ProtokollHandler()
-#     protokoll.protokolliere("Tool", "Tool X gestartet")
-#     protokoll.protokolliere("Training", "Epoche 1 abgeschlossen")
-#     protokoll.protokolliere("Epoche", "Epoche 2 gestartet")
-#     protokoll.speichere_als_datei()
-
 

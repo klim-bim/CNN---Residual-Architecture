@@ -1,0 +1,85 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 2025-08-08 16:23:16
+========================================
+
+
+--- TRAINING ---
+
+16:24:03 Epoch [1/30], Train Loss: 2.5123, Train Acc: 10.55%, Val Loss: 2.4256, Val Acc: 16.54%, Zeit: 47.34s
+16:24:19 Epoch [2/30], Train Loss: 2.4508, Train Acc: 13.47%, Val Loss: 2.3967, Val Acc: 15.01%, Zeit: 15.30s
+16:24:34 Epoch [3/30], Train Loss: 2.3959, Train Acc: 16.02%, Val Loss: 2.3498, Val Acc: 17.25%, Zeit: 15.63s
+16:24:50 Epoch [4/30], Train Loss: 2.3597, Train Acc: 17.63%, Val Loss: 2.2788, Val Acc: 18.48%, Zeit: 16.27s
+16:25:07 Epoch [5/30], Train Loss: 2.3099, Train Acc: 19.15%, Val Loss: 2.2211, Val Acc: 22.31%, Zeit: 16.43s
+16:25:23 Epoch [6/30], Train Loss: 2.2619, Train Acc: 20.80%, Val Loss: 2.1608, Val Acc: 25.52%, Zeit: 16.28s
+16:25:39 Epoch [7/30], Train Loss: 2.2094, Train Acc: 23.43%, Val Loss: 2.1882, Val Acc: 23.84%, Zeit: 16.34s
+16:25:56 Epoch [8/30], Train Loss: 2.1891, Train Acc: 23.89%, Val Loss: 2.1509, Val Acc: 24.86%, Zeit: 16.25s
+16:26:12 Epoch [9/30], Train Loss: 2.1603, Train Acc: 25.25%, Val Loss: 2.1586, Val Acc: 24.40%, Zeit: 16.34s
+16:26:28 Epoch [10/30], Train Loss: 2.1591, Train Acc: 25.61%, Val Loss: 2.0995, Val Acc: 25.42%, Zeit: 16.34s
+16:26:45 Epoch [11/30], Train Loss: 2.1379, Train Acc: 26.64%, Val Loss: 2.1704, Val Acc: 23.48%, Zeit: 16.45s
+16:27:01 Epoch [12/30], Train Loss: 2.1138, Train Acc: 25.44%, Val Loss: 2.1608, Val Acc: 23.69%, Zeit: 16.34s
+16:27:17 Epoch [13/30], Train Loss: 2.0982, Train Acc: 28.09%, Val Loss: 2.0742, Val Acc: 28.08%, Zeit: 16.23s
+16:27:34 Epoch [14/30], Train Loss: 2.0476, Train Acc: 29.24%, Val Loss: 2.1341, Val Acc: 26.90%, Zeit: 16.28s
+16:27:50 Epoch [15/30], Train Loss: 2.0428, Train Acc: 29.58%, Val Loss: 2.1276, Val Acc: 26.60%, Zeit: 16.40s
+16:28:07 Epoch [16/30], Train Loss: 2.0284, Train Acc: 29.92%, Val Loss: 2.1419, Val Acc: 25.63%, Zeit: 16.54s
+16:28:23 Epoch [17/30], Train Loss: 2.0347, Train Acc: 30.08%, Val Loss: 2.1352, Val Acc: 27.11%, Zeit: 16.61s
+16:28:40 Epoch [18/30], Train Loss: 1.9796, Train Acc: 31.95%, Val Loss: 2.0553, Val Acc: 30.42%, Zeit: 16.44s
+16:28:56 Epoch [19/30], Train Loss: 1.9754, Train Acc: 31.71%, Val Loss: 2.0304, Val Acc: 30.22%, Zeit: 16.30s
+16:29:13 Epoch [20/30], Train Loss: 1.9526, Train Acc: 32.43%, Val Loss: 2.0288, Val Acc: 29.61%, Zeit: 16.65s
+16:29:29 Epoch [21/30], Train Loss: 1.9559, Train Acc: 32.52%, Val Loss: 2.0325, Val Acc: 30.68%, Zeit: 16.66s
+16:29:46 Epoch [22/30], Train Loss: 1.9132, Train Acc: 34.06%, Val Loss: 1.9880, Val Acc: 31.24%, Zeit: 16.46s
+16:30:02 Epoch [23/30], Train Loss: 1.9161, Train Acc: 33.91%, Val Loss: 2.0268, Val Acc: 30.02%, Zeit: 16.52s
+16:30:18 Epoch [24/30], Train Loss: 1.9273, Train Acc: 32.98%, Val Loss: 1.9842, Val Acc: 31.24%, Zeit: 16.21s
+16:30:35 Epoch [25/30], Train Loss: 1.9003, Train Acc: 35.01%, Val Loss: 2.0434, Val Acc: 29.05%, Zeit: 16.21s
+16:30:51 Epoch [26/30], Train Loss: 1.8971, Train Acc: 34.30%, Val Loss: 1.9906, Val Acc: 30.93%, Zeit: 16.48s
+16:31:07 Epoch [27/30], Train Loss: 1.8813, Train Acc: 35.48%, Val Loss: 1.9606, Val Acc: 32.36%, Zeit: 16.23s
+16:31:24 Epoch [28/30], Train Loss: 1.8938, Train Acc: 34.62%, Val Loss: 2.0094, Val Acc: 30.53%, Zeit: 16.38s
+16:31:40 Epoch [29/30], Train Loss: 1.8780, Train Acc: 35.35%, Val Loss: 2.0086, Val Acc: 30.47%, Zeit: 16.50s
+16:31:56 Epoch [30/30], Train Loss: 1.8755, Train Acc: 35.03%, Val Loss: 2.0034, Val Acc: 30.53%, Zeit: 16.05s
+
+
+--- TRAININGSPARAMETER ---
+
+16:31:56 Anzahl trainierter Klassen= 12
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.8, 1.0]
+RandomResizedCrop_ratio = [0.9, 1.1]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 15
+RandomAffine_degrees = 15
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 10
+num_epochs = 30
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 1e-5
+dropout = 0.3
+min_photos = 500
+test_size = 0.2
+

@@ -1,0 +1,76 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 20250809 16:44:20
+========================================
+
+
+--- TRAINING ---
+
+16:46:43 Epoch [1/80], Train Loss: 2.2866, Train Acc: 15.72%, Val Loss: 2.2461, Val Acc: 18.41%, Zeit: 95.28s LR: 6.09375e-05
+16:47:45 Epoch [2/80], Train Loss: 2.2382, Train Acc: 18.19%, Val Loss: 2.2035, Val Acc: 20.56%, Zeit: 61.71s LR: 7.6875e-05
+16:47:55 
+ xxx Training abgebrochen
+
+
+--- TRAININGSPARAMETER ---
+
+16:47:55 
+Anzahl trainierter Klassen = 12
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 15
+RandomAffine_degrees = 15
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 16
+num_epochs = 80
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 3e-4
+dropout = 0.35
+min_photos = 500
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 1.5e-3
+label_smoothing = 0.08
+blocks = [2, 3, 4, 3]
+
+ Gefundene Klassen
+Acne: 658
+Actinic_Keratosis: 831
+Benign_tumors: 1214
+Eczema: 1122
+Lichen: 614
+Psoriasis: 908
+SkinCancer: 770
+Tinea: 1025
+Vascular_Tumors: 603
+Warts: 644

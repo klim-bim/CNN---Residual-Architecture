@@ -1,0 +1,69 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 2025-08-08 15:31:48
+========================================
+
+
+--- TRAINING ---
+
+Epoch [1/15], Train Loss: 2.5012, Train Acc: 11.11%, Val Loss: 2.4067, Val Acc: 13.94%, Zeit: 55.96s
+Epoch [2/15], Train Loss: 2.4496, Train Acc: 12.86%, Val Loss: 2.5754, Val Acc: 12.81%, Zeit: 12.23s
+Epoch [3/15], Train Loss: 2.4179, Train Acc: 14.45%, Val Loss: 2.4711, Val Acc: 13.07%, Zeit: 11.95s
+Epoch [4/15], Train Loss: 2.4012, Train Acc: 14.73%, Val Loss: 2.4448, Val Acc: 12.25%, Zeit: 12.11s
+Epoch [5/15], Train Loss: 2.3764, Train Acc: 16.24%, Val Loss: 2.4204, Val Acc: 14.70%, Zeit: 12.27s
+Epoch [6/15], Train Loss: 2.3678, Train Acc: 16.62%, Val Loss: 2.5292, Val Acc: 14.96%, Zeit: 12.10s
+Epoch [7/15], Train Loss: 2.3625, Train Acc: 16.53%, Val Loss: 2.4351, Val Acc: 15.42%, Zeit: 12.01s
+Epoch [8/15], Train Loss: 2.3418, Train Acc: 17.90%, Val Loss: 2.4656, Val Acc: 15.11%, Zeit: 12.18s
+Epoch [9/15], Train Loss: 2.3259, Train Acc: 18.66%, Val Loss: 2.4849, Val Acc: 12.51%, Zeit: 11.79s
+Epoch [10/15], Train Loss: 2.3254, Train Acc: 18.41%, Val Loss: 2.2787, Val Acc: 18.07%, Zeit: 12.50s
+Epoch [11/15], Train Loss: 2.3177, Train Acc: 18.82%, Val Loss: 2.3577, Val Acc: 17.87%, Zeit: 12.38s
+Epoch [12/15], Train Loss: 2.2999, Train Acc: 18.78%, Val Loss: 2.5707, Val Acc: 18.22%, Zeit: 12.07s
+Epoch [13/15], Train Loss: 2.2942, Train Acc: 19.63%, Val Loss: 2.2662, Val Acc: 21.69%, Zeit: 12.19s
+Epoch [14/15], Train Loss: 2.2808, Train Acc: 19.72%, Val Loss: 2.2977, Val Acc: 18.58%, Zeit: 12.27s
+Epoch [15/15], Train Loss: 2.2858, Train Acc: 20.30%, Val Loss: 2.1916, Val Acc: 21.69%, Zeit: 12.07s
+
+
+--- TRAININGSPARAMETER ---
+
+Anzahl trainierter Klassen= 12
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.5, 1.0]
+RandomResizedCrop_ratio = [0.75, 1.33]
+RandomHorizontalFlip_p = 0.7
+RandomVerticalFlip_p = 0.3
+RandomRotation = 30
+RandomAffine_degrees = 45
+RandomAffine_translate = [0.2, 0.2]
+RandomAffine_scale = [0.7, 1.3]
+RandomAffine_shear = 20
+RandomPerspective_distortion_scale = 0.5
+RandomPerspective_p = 0.7
+ColorJitter_brightness = 0.6
+ColorJitter_contrast = 0.6
+ColorJitter_saturation = 0.5
+ColorJitter_hue = 0.3
+GaussianBlur_kernel_size = 5
+GaussianBlur_sigma = [0.1, 2.0]
+RandomGrayscale_p = 0.2
+RandomInvert_p = 0.1
+num_epochs = 15
+batch_size = 64
+num_workers = 8
+pin_memory = true
+learning_rate = 5e-5
+dropout = 0.3
+min_photos = 500
+test_size = 0.2
+

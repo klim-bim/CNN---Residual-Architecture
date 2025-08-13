@@ -1,0 +1,80 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 20250810 12:43:25
+========================================
+
+
+--- TRAINING ---
+
+12:44:15 Epoch [1/50], Train Loss: 2.2748, Train Acc: 15.39%, Val Loss: 2.1980, Val Acc: 19.37%, Zeit: 50.02s LR: 0.00015999999999999999
+12:44:44 Epoch [2/50], Train Loss: 2.2485, Train Acc: 16.97%, Val Loss: 2.1720, Val Acc: 21.16%, Zeit: 29.37s LR: 0.000245
+12:45:14 Epoch [3/50], Train Loss: 2.2153, Train Acc: 19.21%, Val Loss: 2.2774, Val Acc: 19.07%, Zeit: 29.85s LR: 0.00033
+12:45:33 
+ xxx Training abgebrochen
+
+
+--- TRAININGSPARAMETER ---
+
+12:45:33 
+Anzahl trainierter Klassen = 10
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 15
+RandomAffine_degrees = 15
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 50
+batch_size = 32
+num_workers = 4
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.35
+min_photos = 0
+max_photos = 0
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 1.5e-3
+label_smoothing = 0.08
+blocks = [1, 1, 1, 1]
+use_se = true
+
+--- DATENSATZ ---
+
+Acne: 658
+Actinic_Keratosis: 831
+Benign_tumors: 1214
+Eczema: 1122
+Lichen: 614
+Psoriasis: 908
+SkinCancer: 770
+Tinea: 1025
+Vascular_Tumors: 603
+Warts: 644
