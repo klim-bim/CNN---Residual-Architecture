@@ -1,0 +1,3 @@
+layers.append(block(self.in_channels, out_channels, stride, use_se=use_se, reduction=reduction, dropout_p=self.dropout_p))
+
+
