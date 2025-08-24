@@ -1,0 +1,90 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 20250823 08:56:18
+========================================
+
+
+--- TRAINING ---
+
+08:57:32 Epoch [1/50], Train Loss: 2.2915, Train Acc: 15.01%, Val Loss: 2.2383, Val Acc: 20.65%, Test Acc: 17.39% Zeit: 74.13s LR: 7.5e-05
+08:58:17 Epoch [2/50], Train Loss: 2.2429, Train Acc: 17.54%, Val Loss: 2.1933, Val Acc: 17.63%, Test Acc: 17.71% Zeit: 44.62s LR: 7.5e-05
+08:59:01 Epoch [3/50], Train Loss: 2.2040, Train Acc: 19.89%, Val Loss: 2.2625, Val Acc: 18.59%, Test Acc: 18.27% Zeit: 44.03s LR: 7.5e-05
+08:59:45 Epoch [4/50], Train Loss: 2.1840, Train Acc: 21.04%, Val Loss: 2.1657, Val Acc: 21.21%, Test Acc: 19.94% Zeit: 43.78s LR: 7.5e-05
+09:00:29 Epoch [5/50], Train Loss: 2.1552, Train Acc: 23.20%, Val Loss: 2.3011, Val Acc: 21.29%, Test Acc: 19.54% Zeit: 44.21s LR: 7.5e-05
+09:01:14 Epoch [6/50], Train Loss: 2.1155, Train Acc: 24.37%, Val Loss: 2.1907, Val Acc: 24.70%, Test Acc: 21.53% Zeit: 45.04s LR: 7.5e-05
+09:01:59 Epoch [7/50], Train Loss: 2.0673, Train Acc: 26.83%, Val Loss: 2.0571, Val Acc: 28.75%, Test Acc: 26.45% Zeit: 44.71s LR: 7.5e-05
+09:02:43 Epoch [8/50], Train Loss: 2.0341, Train Acc: 27.83%, Val Loss: 2.0067, Val Acc: 30.42%, Test Acc: 29.71% Zeit: 44.36s LR: 7.5e-05
+09:03:19 
+ xxx Training abgebrochen
+
+
+--- TRAININGSPARAMETER ---
+
+09:03:19 
+Anzahl trainierter Klassen = 10
+
+Anzahl trainierter Bilder = 8389
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 15
+RandomAffine_degrees = 15
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 50
+batch_size = 32
+num_workers = 4
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.35
+min_photos = 0
+max_photos = 0
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 1.5e-3
+label_smoothing = 0.08
+blocks = [2, 2, 2, 2]
+use_se = true
+train_split = 0.70
+val_split   = 0.15
+test_split  = 0.15
+
+--- DATENSATZ ---
+
+Acne: 658
+Actinic_Keratosis: 831
+Benign_tumors: 1214
+Eczema: 1122
+Lichen: 614
+Psoriasis: 908
+SkinCancer: 770
+Tinea: 1025
+Vascular_Tumors: 603
+Warts: 644

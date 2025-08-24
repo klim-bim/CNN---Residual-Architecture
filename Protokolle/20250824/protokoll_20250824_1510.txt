@@ -1,0 +1,94 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 20250824 15:10:03
+========================================
+
+
+--- TRAINING ---
+
+15:10:50 Epoch [1/30], Train Loss: 3.1499, Train Acc: 7.94%, Val Loss: 3.6018, Val Acc: 7.69%, Test Acc: 7.01% Zeit: 46.76s LR: 0.00375
+15:11:28 Epoch [2/30], Train Loss: 2.9351, Train Acc: 11.45%, Val Loss: 2.9650, Val Acc: 8.72%, Test Acc: 8.97% Zeit: 37.28s LR: 0.00375
+15:12:04 Epoch [3/30], Train Loss: 2.8775, Train Acc: 12.91%, Val Loss: 2.8296, Val Acc: 12.40%, Test Acc: 11.86% Zeit: 36.33s LR: 0.00375
+15:12:43 Epoch [4/30], Train Loss: 2.7823, Train Acc: 16.41%, Val Loss: 2.8445, Val Acc: 13.62%, Test Acc: 12.49% Zeit: 39.34s LR: 0.00375
+15:13:20 Epoch [5/30], Train Loss: 2.6945, Train Acc: 18.34%, Val Loss: 2.6982, Val Acc: 17.83%, Test Acc: 18.77% Zeit: 36.58s LR: 0.00375
+15:13:49 Epoch [6/30], Train Loss: 2.6337, Train Acc: 20.89%, Val Loss: 2.7189, Val Acc: 19.26%, Test Acc: 21.56% Zeit: 28.89s LR: 0.00375
+15:14:19 Epoch [7/30], Train Loss: 2.6492, Train Acc: 20.29%, Val Loss: 3.0067, Val Acc: 16.07%, Test Acc: 15.83% Zeit: 29.86s LR: 0.00375
+15:14:58 Epoch [8/30], Train Loss: 2.6246, Train Acc: 20.93%, Val Loss: 2.7164, Val Acc: 17.34%, Test Acc: 18.72% Zeit: 39.36s LR: 0.00375
+15:15:32 Epoch [9/30], Train Loss: 2.5818, Train Acc: 23.32%, Val Loss: 2.6861, Val Acc: 20.73%, Test Acc: 20.68% Zeit: 34.36s LR: 0.00375
+15:15:54 
+ xxx Training abgebrochen
+
+
+--- TRAININGSPARAMETER ---
+
+15:15:54 
+Anzahl trainierter Klassen = 21
+
+Anzahl trainierter Bilder = 13603
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.8, 1.0]
+RandomResizedCrop_ratio = [0.9, 1.1]
+RandomHorizontalFlip_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast   = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue        = 0.02
+RandomErasing_p    = 0.25
+RandomErasing_scale = [0.02, 0.10]
+warmup_epochs = 5
+num_epochs = 30
+batch_size = 64
+num_workers = 2
+pin_memory = true
+learning_rate = 2.5e-2
+dropout = 0.25
+min_photos = 0
+max_photos = 0
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 1.5e-3
+label_smoothing = 0.08
+blocks = [2, 2, 2, 2]
+use_se = false
+train_split = 0.70
+val_split   = 0.15
+test_split  = 0.15
+pretrained = true
+use_weighted_sampler = true
+
+--- DATENSATZ ---
+
+Acne: 658
+Actinic_Keratosis: 831
+Benign_tumors: 1214
+Bullous: 559
+Candidiasis: 275
+DrugEruption_größer 600 aber Müll: 608
+Eczema: 1122
+Infestations_Bites: 584
+Lichen: 614
+Lupus: 345
+Moles: 401
+Psoriasis: 908
+Rosacea: 282
+Seborrh_Keratoses: 506
+SkinCancer: 770
+Sun_Sunlight_Damage: 346
+Tinea: 1025
+Vascular_Tumors: 603
+Vasculitis: 513
+Vitiligo_größer 600, aber Müll: 795
+Warts: 644

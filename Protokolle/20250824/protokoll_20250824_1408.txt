@@ -1,0 +1,90 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 20250824 14:08:02
+========================================
+
+
+--- TRAINING ---
+
+14:09:24 Epoch [1/10], Train Loss: 3.0124, Train Acc: 12.09%, Val Loss: 2.9873, Val Acc: 14.36%, Test Acc: 13.96% Zeit: 82.06s LR: 0.00375
+14:10:29 Epoch [2/10], Train Loss: 2.8465, Train Acc: 15.66%, Val Loss: 2.7887, Val Acc: 16.66%, Test Acc: 16.81% Zeit: 64.94s LR: 0.00375
+14:11:34 Epoch [3/10], Train Loss: 2.7885, Train Acc: 17.66%, Val Loss: 2.8093, Val Acc: 17.74%, Test Acc: 17.25% Zeit: 64.56s LR: 0.00375
+14:12:38 Epoch [4/10], Train Loss: 2.7336, Train Acc: 19.44%, Val Loss: 2.7271, Val Acc: 18.72%, Test Acc: 18.91% Zeit: 64.54s LR: 0.00375
+14:13:44 Epoch [5/10], Train Loss: 2.7053, Train Acc: 19.59%, Val Loss: 2.7035, Val Acc: 18.77%, Test Acc: 19.11% Zeit: 65.96s LR: 0.00375
+14:13:54 
+ xxx Training abgebrochen
+
+
+--- TRAININGSPARAMETER ---
+
+14:13:54 
+Anzahl trainierter Klassen = 21
+
+Anzahl trainierter Bilder = 13603
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.8, 1.0]
+RandomResizedCrop_ratio = [0.9, 1.1]
+RandomHorizontalFlip_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast   = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue        = 0.02
+RandomErasing_p    = 0.25
+RandomErasing_scale = [0.02, 0.10]
+warmup_epochs = 5
+num_epochs = 10
+batch_size = 64
+num_workers = 2
+pin_memory = true
+learning_rate = 2.5e-2
+dropout = 0.25
+min_photos = 0
+max_photos = 0
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 1.5e-3
+label_smoothing = 0.08
+blocks = [2, 2, 2, 2]
+use_se = false
+train_split = 0.70
+val_split   = 0.15
+test_split  = 0.15
+pretrained = false
+use_weighted_sampler = false
+
+--- DATENSATZ ---
+
+Acne: 658
+Actinic_Keratosis: 831
+Benign_tumors: 1214
+Bullous: 559
+Candidiasis: 275
+DrugEruption_größer 600 aber Müll: 608
+Eczema: 1122
+Infestations_Bites: 584
+Lichen: 614
+Lupus: 345
+Moles: 401
+Psoriasis: 908
+Rosacea: 282
+Seborrh_Keratoses: 506
+SkinCancer: 770
+Sun_Sunlight_Damage: 346
+Tinea: 1025
+Vascular_Tumors: 603
+Vasculitis: 513
+Vitiligo_größer 600, aber Müll: 795
+Warts: 644

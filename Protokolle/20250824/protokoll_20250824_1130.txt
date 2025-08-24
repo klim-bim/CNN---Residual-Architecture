@@ -1,0 +1,101 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 20250824 11:30:36
+========================================
+
+
+--- TRAINING ---
+
+11:32:22 Epoch [1/10], Train Loss: 2.9874, Train Acc: 9.70%, Val Loss: 2.9337, Val Acc: 13.77%, Test Acc: 14.01% Zeit: 105.85s LR: 7.5e-05
+11:33:16 Epoch [2/10], Train Loss: 2.8842, Train Acc: 14.03%, Val Loss: 2.8822, Val Acc: 15.97%, Test Acc: 14.01% Zeit: 53.50s LR: 7.5e-05
+11:34:08 Epoch [3/10], Train Loss: 2.8432, Train Acc: 15.29%, Val Loss: 2.9243, Val Acc: 15.58%, Test Acc: 15.48% Zeit: 51.36s LR: 7.5e-05
+11:34:55 Epoch [4/10], Train Loss: 2.8168, Train Acc: 16.08%, Val Loss: 2.8962, Val Acc: 15.04%, Test Acc: 16.41% Zeit: 47.04s LR: 7.5e-05
+11:35:48 Epoch [5/10], Train Loss: 2.7781, Train Acc: 17.72%, Val Loss: 2.8000, Val Acc: 18.37%, Test Acc: 18.28% Zeit: 53.45s LR: 7.5e-05
+11:36:40 Epoch [6/10], Train Loss: 2.7577, Train Acc: 18.04%, Val Loss: 2.8761, Val Acc: 16.76%, Test Acc: 16.22% Zeit: 51.45s LR: 7.5e-05
+11:37:26 Epoch [7/10], Train Loss: 2.7321, Train Acc: 19.14%, Val Loss: 2.7003, Val Acc: 20.19%, Test Acc: 20.19% Zeit: 45.68s LR: 7.5e-05
+11:38:11 Epoch [8/10], Train Loss: 2.7026, Train Acc: 19.70%, Val Loss: 2.7726, Val Acc: 19.89%, Test Acc: 18.47% Zeit: 44.81s LR: 7.5e-05
+11:38:51 Epoch [9/10], Train Loss: 2.6753, Train Acc: 21.18%, Val Loss: 2.6979, Val Acc: 21.07%, Test Acc: 21.12% Zeit: 40.31s LR: 7.5e-05
+11:39:31 Epoch [10/10], Train Loss: 2.6573, Train Acc: 21.39%, Val Loss: 2.6835, Val Acc: 21.61%, Test Acc: 21.17% Zeit: 40.43s LR: 7.5e-05
+
+
+--- TRAININGSPARAMETER ---
+
+11:39:32 
+Anzahl trainierter Klassen = 21
+
+Anzahl trainierter Bilder = 13603
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 15
+RandomAffine_degrees = 15
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 10
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.35
+min_photos = 0
+max_photos = 0
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 1.5e-3
+label_smoothing = 0.08
+blocks = [1, 1, 1, 1]
+use_se = false
+train_split = 0.70
+val_split   = 0.15
+test_split  = 0.15
+
+--- DATENSATZ ---
+
+Acne: 658
+Actinic_Keratosis: 831
+Benign_tumors: 1214
+Bullous: 559
+Candidiasis: 275
+DrugEruption_größer 600 aber Müll: 608
+Eczema: 1122
+Infestations_Bites: 584
+Lichen: 614
+Lupus: 345
+Moles: 401
+Psoriasis: 908
+Rosacea: 282
+Seborrh_Keratoses: 506
+SkinCancer: 770
+Sun_Sunlight_Damage: 346
+Tinea: 1025
+Vascular_Tumors: 603
+Vasculitis: 513
+Vitiligo_größer 600, aber Müll: 795
+Warts: 644

@@ -1,0 +1,78 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 20250824 13:12:04
+========================================
+
+
+--- TRAINING ---
+
+13:12:28 Epoch [1/3], Train Loss: 1.1235, Train Acc: 55.13%, Val Loss: 0.9943, Val Acc: 65.51%, Test Acc: 62.45% Zeit: 23.63s LR: 7.5e-05
+13:12:35 Epoch [2/3], Train Loss: 0.8121, Train Acc: 73.62%, Val Loss: 0.9073, Val Acc: 70.41%, Test Acc: 67.35% Zeit: 7.26s LR: 7.5e-05
+13:12:42 Epoch [3/3], Train Loss: 0.7330, Train Acc: 77.56%, Val Loss: 0.8646, Val Acc: 73.47%, Test Acc: 68.16% Zeit: 7.38s LR: 7.5e-05
+
+
+--- TRAININGSPARAMETER ---
+
+13:12:42 
+Anzahl trainierter Klassen = 4
+
+Anzahl trainierter Bilder = 3262
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 192
+CenterCrop = 160
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 15
+RandomAffine_degrees = 15
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 3
+batch_size = 64
+num_workers = 2
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.25
+min_photos = 0
+max_photos = 0
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 1.5e-3
+label_smoothing = 0.08
+blocks = [2, 2, 2, 2]
+use_se = false
+train_split = 0.70
+val_split   = 0.15
+test_split  = 0.15
+pretrained = true
+
+--- DATENSATZ ---
+
+Acne: 658
+Actinic_Keratosis: 831
+Benign_tumors: 1214
+Bullous: 559

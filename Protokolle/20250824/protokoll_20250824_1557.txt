@@ -1,0 +1,99 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 20250824 15:57:32
+========================================
+
+
+--- TRAINING ---
+
+15:58:02 Epoch [1/30], Train Loss: 2.2014, Train Acc: 15.58%, Val Loss: 2.3084, Val Acc: 15.23%, Test Acc: 15.50% Zeit: 29.87s LR: 0.00375
+15:58:17 Epoch [2/30], Train Loss: 2.0151, Train Acc: 17.23%, Val Loss: 2.0981, Val Acc: 18.15%, Test Acc: 18.28% Zeit: 14.48s LR: 0.00375
+15:58:31 Epoch [3/30], Train Loss: 1.9864, Train Acc: 15.97%, Val Loss: 1.9452, Val Acc: 16.16%, Test Acc: 15.76% Zeit: 14.20s LR: 0.00375
+15:58:45 Epoch [4/30], Train Loss: 1.9459, Train Acc: 20.32%, Val Loss: 1.9582, Val Acc: 16.16%, Test Acc: 19.07% Zeit: 14.27s LR: 0.00375
+15:59:00 Epoch [5/30], Train Loss: 1.9091, Train Acc: 24.36%, Val Loss: 1.9156, Val Acc: 25.43%, Test Acc: 24.37% Zeit: 14.43s LR: 0.00375
+15:59:14 Epoch [6/30], Train Loss: 1.8929, Train Acc: 24.67%, Val Loss: 1.9541, Val Acc: 22.52%, Test Acc: 21.46% Zeit: 14.39s LR: 0.00375
+15:59:29 Epoch [7/30], Train Loss: 1.8510, Train Acc: 26.44%, Val Loss: 1.8253, Val Acc: 25.96%, Test Acc: 25.17% Zeit: 14.61s LR: 0.00375
+15:59:41 Epoch [8/30], Train Loss: 1.7912, Train Acc: 29.53%, Val Loss: 1.8947, Val Acc: 26.49%, Test Acc: 25.43% Zeit: 12.09s LR: 0.00375
+15:59:52 Epoch [9/30], Train Loss: 1.7511, Train Acc: 32.66%, Val Loss: 1.8564, Val Acc: 30.86%, Test Acc: 29.01% Zeit: 10.74s LR: 0.00375
+16:00:02 Epoch [10/30], Train Loss: 1.7341, Train Acc: 32.35%, Val Loss: 1.7954, Val Acc: 29.80%, Test Acc: 29.14% Zeit: 10.68s LR: 0.00375
+16:00:13 Epoch [11/30], Train Loss: 1.7242, Train Acc: 34.25%, Val Loss: 1.7307, Val Acc: 35.76%, Test Acc: 35.10% Zeit: 10.72s LR: 0.00375
+16:00:24 Epoch [12/30], Train Loss: 1.6588, Train Acc: 38.09%, Val Loss: 1.7001, Val Acc: 34.04%, Test Acc: 34.97% Zeit: 10.64s LR: 0.00375
+16:00:34 Epoch [13/30], Train Loss: 1.6406, Train Acc: 39.82%, Val Loss: 1.8132, Val Acc: 31.13%, Test Acc: 28.48% Zeit: 10.65s LR: 0.00375
+16:00:45 Epoch [14/30], Train Loss: 1.6253, Train Acc: 40.34%, Val Loss: 1.8199, Val Acc: 36.03%, Test Acc: 37.35% Zeit: 10.68s LR: 0.00375
+16:00:56 Epoch [15/30], Train Loss: 1.5855, Train Acc: 41.76%, Val Loss: 1.6373, Val Acc: 40.00%, Test Acc: 38.01% Zeit: 10.82s LR: 0.00375
+16:01:06 Epoch [16/30], Train Loss: 1.5674, Train Acc: 43.23%, Val Loss: 1.6628, Val Acc: 39.07%, Test Acc: 33.91% Zeit: 10.66s LR: 0.00375
+16:01:17 Epoch [17/30], Train Loss: 1.5103, Train Acc: 46.79%, Val Loss: 1.6067, Val Acc: 40.13%, Test Acc: 39.47% Zeit: 10.68s LR: 0.00375
+16:01:28 Epoch [18/30], Train Loss: 1.5004, Train Acc: 46.67%, Val Loss: 1.7255, Val Acc: 38.15%, Test Acc: 37.62% Zeit: 10.69s LR: 0.00375
+16:01:39 Epoch [19/30], Train Loss: 1.4701, Train Acc: 48.78%, Val Loss: 1.6735, Val Acc: 38.94%, Test Acc: 40.79% Zeit: 10.66s LR: 0.00375
+16:01:49 Epoch [20/30], Train Loss: 1.4572, Train Acc: 48.72%, Val Loss: 1.6316, Val Acc: 42.38%, Test Acc: 38.28% Zeit: 10.66s LR: 0.00375
+16:02:00 Epoch [21/30], Train Loss: 1.3999, Train Acc: 53.13%, Val Loss: 1.7952, Val Acc: 36.82%, Test Acc: 35.89% Zeit: 10.66s LR: 0.00375
+16:02:11 Epoch [22/30], Train Loss: 1.4051, Train Acc: 51.96%, Val Loss: 1.6575, Val Acc: 40.66%, Test Acc: 39.87% Zeit: 10.76s LR: 0.00375
+16:02:23 Epoch [23/30], Train Loss: 1.3620, Train Acc: 54.26%, Val Loss: 1.5933, Val Acc: 46.89%, Test Acc: 43.58% Zeit: 12.19s LR: 0.00375
+16:02:36 Epoch [24/30], Train Loss: 1.3150, Train Acc: 56.23%, Val Loss: 1.6029, Val Acc: 43.84%, Test Acc: 43.44% Zeit: 13.26s LR: 0.00375
+16:02:49 Epoch [25/30], Train Loss: 1.2972, Train Acc: 56.68%, Val Loss: 1.6154, Val Acc: 43.71%, Test Acc: 42.78% Zeit: 13.37s LR: 0.00375
+16:03:03 Epoch [26/30], Train Loss: 1.2444, Train Acc: 59.78%, Val Loss: 1.5861, Val Acc: 47.28%, Test Acc: 43.44% Zeit: 13.29s LR: 0.00375
+16:03:16 Epoch [27/30], Train Loss: 1.2070, Train Acc: 63.33%, Val Loss: 1.5888, Val Acc: 46.09%, Test Acc: 41.72% Zeit: 12.94s LR: 0.00375
+16:03:26 Epoch [28/30], Train Loss: 1.1728, Train Acc: 64.07%, Val Loss: 1.6009, Val Acc: 46.89%, Test Acc: 46.89% Zeit: 10.68s LR: 0.00375
+16:03:37 Epoch [29/30], Train Loss: 1.1883, Train Acc: 63.84%, Val Loss: 1.9799, Val Acc: 40.40%, Test Acc: 36.69% Zeit: 10.71s LR: 0.00375
+16:03:48 Epoch [30/30], Train Loss: 1.1875, Train Acc: 63.19%, Val Loss: 1.6177, Val Acc: 47.95%, Test Acc: 43.31% Zeit: 10.74s LR: 0.00375
+
+
+--- TRAININGSPARAMETER ---
+
+16:03:48 
+Anzahl trainierter Klassen = 7
+
+Anzahl trainierter Bilder = 5028
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.8, 1.0]
+RandomResizedCrop_ratio = [0.9, 1.1]
+RandomHorizontalFlip_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast   = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue        = 0.02
+RandomErasing_p    = 0.25
+RandomErasing_scale = [0.02, 0.10]
+warmup_epochs = 5
+num_epochs = 30
+batch_size = 64
+num_workers = 2
+pin_memory = true
+learning_rate = 2.5e-2
+dropout = 0.25
+min_photos = 0
+max_photos = 0
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 1.5e-3
+label_smoothing = 0.08
+blocks = [2, 2, 2, 2]
+use_se = false
+train_split = 0.70
+val_split   = 0.15
+test_split  = 0.15
+pretrained = true
+use_weighted_sampler = true
+
+--- DATENSATZ ---
+
+Acne: 658
+Actinic_Keratosis: 831
+Lichen: 614
+Psoriasis: 908
+SkinCancer: 770
+Vascular_Tumors: 603
+Warts: 644

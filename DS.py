@@ -52,7 +52,7 @@ if __name__ == "__main__":
             print("Datenpfade gesetzt.")
 
             # Erstellen der DataLoader
-            Tools.LoaderErtellen()
+            Tools.LoaderErstellen()
             print("DataLoader erstellt.")
 
             # Hier wird das neuronale Netz erstellt
@@ -69,17 +69,24 @@ if __name__ == "__main__":
 
             # Trainingstart mit try für permanentes Speichern des Protokolls
             try:
-                while True:
-                    Tools.train_model(model, TomlReader.get_value("num_epochs"), device)
+
+                Tools.train_model(model, TomlReader.get_value("num_epochs"), device)
+                Protokoll.ProtokollHandler.protokoll_divider(PkH, "--- TRAININGSPARAMETER ---")
+                Protokoll.ProtokollHandler.protokoll_footer(PkH)
+                Protokoll.ProtokollHandler.speichere_als_datei(PkH)
+                print("Protokoll gespeichert.")
+                print("Modell nicht gespeichert.")
+
+
             except KeyboardInterrupt:
                 Protokoll.ProtokollHandler.protokolliere(PkH,"\n xxx Training abgebrochen",)          
                 Protokoll.ProtokollHandler.protokoll_divider(PkH, "--- TRAININGSPARAMETER ---")
                 Protokoll.ProtokollHandler.protokoll_footer(PkH)
                 Protokoll.ProtokollHandler.speichere_als_datei(PkH)
                 print("Protokoll gespeichert.")
-
+                #Protokoll.ProtokollHandler.plot_metrics(PkH, train_accs, val_accs, test_accs)
+                print("Trainingsdiagramm gespeichert.")
                 print("Modell nicht gespeichert.")
-
 
 
             # Speichern des trainierten Modells

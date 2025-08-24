@@ -1,0 +1,103 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 20250823 08:15:21
+========================================
+
+
+--- TRAINING ---
+
+08:16:12 Epoch [1/50], Train Loss: 2.2645, Train Acc: 16.24%, Val Loss: 2.2380, Val Acc: 15.55%, Zeit: 49.92s LR: 7.5e-05
+08:16:41 Epoch [2/50], Train Loss: 2.2174, Train Acc: 19.82%, Val Loss: 2.2311, Val Acc: 16.21%, Zeit: 29.33s LR: 7.5e-05
+08:17:10 Epoch [3/50], Train Loss: 2.2084, Train Acc: 19.88%, Val Loss: 2.1767, Val Acc: 21.16%, Zeit: 29.31s LR: 7.5e-05
+08:17:40 Epoch [4/50], Train Loss: 2.1837, Train Acc: 21.29%, Val Loss: 2.1759, Val Acc: 23.78%, Zeit: 29.38s LR: 7.5e-05
+08:18:09 Epoch [5/50], Train Loss: 2.1684, Train Acc: 21.49%, Val Loss: 2.2228, Val Acc: 18.89%, Zeit: 29.35s LR: 7.5e-05
+08:18:38 Epoch [6/50], Train Loss: 2.1641, Train Acc: 22.46%, Val Loss: 2.1980, Val Acc: 19.67%, Zeit: 29.37s LR: 7.5e-05
+08:19:08 Epoch [7/50], Train Loss: 2.1432, Train Acc: 23.98%, Val Loss: 2.1776, Val Acc: 22.71%, Zeit: 29.37s LR: 7.5e-05
+08:19:37 Epoch [8/50], Train Loss: 2.1145, Train Acc: 24.41%, Val Loss: 2.1318, Val Acc: 25.51%, Zeit: 29.36s LR: 7.5e-05
+08:20:06 Epoch [9/50], Train Loss: 2.1082, Train Acc: 25.00%, Val Loss: 2.1985, Val Acc: 23.66%, Zeit: 29.36s LR: 7.5e-05
+08:20:36 Epoch [10/50], Train Loss: 2.0726, Train Acc: 27.52%, Val Loss: 2.1056, Val Acc: 27.12%, Zeit: 29.34s LR: 7.5e-05
+08:21:05 Epoch [11/50], Train Loss: 2.0491, Train Acc: 28.00%, Val Loss: 2.0463, Val Acc: 27.06%, Zeit: 29.32s LR: 7.5e-05
+08:21:34 Epoch [12/50], Train Loss: 2.0317, Train Acc: 29.25%, Val Loss: 2.0153, Val Acc: 28.72%, Zeit: 29.34s LR: 7.5e-05
+08:22:04 Epoch [13/50], Train Loss: 2.0108, Train Acc: 29.82%, Val Loss: 2.0414, Val Acc: 29.08%, Zeit: 29.32s LR: 7.5e-05
+08:22:33 Epoch [14/50], Train Loss: 1.9981, Train Acc: 29.65%, Val Loss: 2.0490, Val Acc: 28.37%, Zeit: 29.15s LR: 7.5e-05
+08:23:02 Epoch [15/50], Train Loss: 1.9649, Train Acc: 32.33%, Val Loss: 2.0031, Val Acc: 30.04%, Zeit: 28.96s LR: 7.5e-05
+08:23:31 Epoch [16/50], Train Loss: 1.9369, Train Acc: 33.39%, Val Loss: 2.0235, Val Acc: 32.48%, Zeit: 29.06s LR: 7.5e-05
+08:24:00 Epoch [17/50], Train Loss: 1.9461, Train Acc: 33.83%, Val Loss: 2.0267, Val Acc: 30.75%, Zeit: 29.30s LR: 7.5e-05
+08:24:30 Epoch [18/50], Train Loss: 1.9251, Train Acc: 34.35%, Val Loss: 1.9331, Val Acc: 33.02%, Zeit: 29.84s LR: 7.5e-05
+08:25:00 Epoch [19/50], Train Loss: 1.9322, Train Acc: 33.66%, Val Loss: 1.9417, Val Acc: 35.10%, Zeit: 29.43s LR: 7.5e-05
+08:25:29 Epoch [20/50], Train Loss: 1.9053, Train Acc: 35.39%, Val Loss: 1.9373, Val Acc: 35.64%, Zeit: 29.38s LR: 7.5e-05
+08:25:59 Epoch [21/50], Train Loss: 1.8812, Train Acc: 36.58%, Val Loss: 2.0312, Val Acc: 28.37%, Zeit: 29.80s LR: 7.5e-05
+08:26:28 Epoch [22/50], Train Loss: 1.8747, Train Acc: 36.15%, Val Loss: 1.9720, Val Acc: 34.21%, Zeit: 29.24s LR: 7.5e-05
+08:26:57 Epoch [23/50], Train Loss: 1.8716, Train Acc: 35.94%, Val Loss: 2.0163, Val Acc: 30.21%, Zeit: 29.16s LR: 7.5e-05
+08:27:26 Epoch [24/50], Train Loss: 1.8486, Train Acc: 38.09%, Val Loss: 1.9595, Val Acc: 35.70%, Zeit: 29.20s LR: 7.5e-05
+08:27:46 
+ xxx Training abgebrochen
+
+
+--- TRAININGSPARAMETER ---
+
+08:27:46 
+Anzahl trainierter Klassen = 10
+
+Anzahl trainierter Bilder = 8389
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 15
+RandomAffine_degrees = 15
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 50
+batch_size = 32
+num_workers = 4
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.35
+min_photos = 0
+max_photos = 0
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 1.5e-3
+label_smoothing = 0.08
+blocks = [1, 1, 1, 1]
+use_se = true
+
+--- DATENSATZ ---
+
+Acne: 658
+Actinic_Keratosis: 831
+Benign_tumors: 1214
+Eczema: 1122
+Lichen: 614
+Psoriasis: 908
+SkinCancer: 770
+Tinea: 1025
+Vascular_Tumors: 603
+Warts: 644

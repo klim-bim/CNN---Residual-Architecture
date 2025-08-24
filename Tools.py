@@ -7,7 +7,9 @@ import torch.optim as optim
 from torch.optim.lr_scheduler import StepLR, ReduceLROnPlateau
 import torchvision
 import torchvision.transforms as transforms
+import torchvision.models as models
 from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
 
 import os
 import Protokoll
@@ -53,42 +55,29 @@ def TrainTransformErstellen():
     TomlLeser = TomlReader.GetTomlReader()
     global Train_Trans_Form
     Train_Trans_Form = transforms.Compose([
-        transforms.Resize(TomlLeser.get_value("Resize")),
         transforms.RandomResizedCrop(
             TomlLeser.get_value("CenterCrop"),
             scale=tuple(TomlLeser.get_value("RandomResizedCrop_scale")),
             ratio=tuple(TomlLeser.get_value("RandomResizedCrop_ratio"))
         ),
         transforms.RandomHorizontalFlip(p=TomlLeser.get_value("RandomHorizontalFlip_p")),
-        transforms.RandomVerticalFlip(p=TomlLeser.get_value("RandomVerticalFlip_p")),
-        transforms.RandomRotation(TomlLeser.get_value("RandomRotation")),
-        transforms.RandomAffine(
-            degrees=TomlLeser.get_value("RandomAffine_degrees"),
-            translate=tuple(TomlLeser.get_value("RandomAffine_translate")),
-            scale=tuple(TomlLeser.get_value("RandomAffine_scale")),
-            shear=TomlLeser.get_value("RandomAffine_shear")
-        ),
-        transforms.RandomPerspective(
-            distortion_scale=TomlLeser.get_value("RandomPerspective_distortion_scale"),
-            p=TomlLeser.get_value("RandomPerspective_p")
-        ),
         transforms.ColorJitter(
             brightness=TomlLeser.get_value("ColorJitter_brightness"),
             contrast=TomlLeser.get_value("ColorJitter_contrast"),
             saturation=TomlLeser.get_value("ColorJitter_saturation"),
             hue=TomlLeser.get_value("ColorJitter_hue")
         ),
-        transforms.GaussianBlur(
-            kernel_size=TomlLeser.get_value("GaussianBlur_kernel_size"),
-            sigma=tuple(TomlLeser.get_value("GaussianBlur_sigma"))
-        ),
-        transforms.RandomGrayscale(p=TomlLeser.get_value("RandomGrayscale_p")),
-        transforms.RandomInvert(p=TomlLeser.get_value("RandomInvert_p")),
         transforms.ToTensor(),
         transforms.Normalize(mean=[0.485, 0.456, 0.406],
-                            std=[0.229, 0.224, 0.225])
+                             std=[0.229, 0.224, 0.225]),
+        transforms.RandomErasing(
+            p=TomlLeser.get_value("RandomErasing_p"),
+            scale=tuple(TomlLeser.get_value("RandomErasing_scale"))
+        )
     ])
+
     return Train_Trans_Form
+
 
 
 # Transformation für die Validierungsphase. Weniger Transformation, damit echte Fotos validiert werden
@@ -115,44 +104,79 @@ def class_weighter ():
 
 
 def DatapfadeSetzen():
-    global train_data, val_data, dummy_root
+    global train_data, val_data, test_data
 
     TomlLeser = TomlReader.GetTomlReader()
-    full_path = TomlLeser.get_value("train_data_path")
+    full_path  = TomlLeser.get_value("train_data_path")
+    train_frac = float(TomlLeser.get_value("train_split"))
+    val_frac   = float(TomlLeser.get_value("val_split"))
+    test_frac  = float(TomlLeser.get_value("test_split"))
 
-    # Gesamtdaten (noch ohne transform)
-    #full_dataset = torchvision.datasets.ImageFolder(root=full_path)
-    #dummy_root = dataset.filtered_classes_loader(TomlLeser.get_value("train_data_path"), TomlLeser.get_value("min_photos"), TomlLeser.get_value("max_photos"))
+    assert abs(train_frac + val_frac + test_frac - 1.0) < 1e-6, "Splits müssen 1 ergeben!"
+
     full_dataset = torchvision.datasets.ImageFolder(root=full_path)
     num_classes = len(full_dataset.classes)
-
-    # Index-Aufteilung (manuell, ohne sklearn)
     indices = list(range(len(full_dataset)))
-    train_idx, val_idx = train_test_split(indices, test_size=float(TomlLeser.get_value("test_size")), shuffle=True)
+    y = full_dataset.targets
 
-    # Subsets mit individuellem Transform
-    train_data = Subset(torchvision.datasets.ImageFolder(root=full_path, transform=Train_Trans_Form), train_idx)
-    val_data = Subset(torchvision.datasets.ImageFolder(root=full_path, transform=Val_Trans_Form), val_idx)
+    # Test abspalten
+    trainval_idx, test_idx = train_test_split(
+        indices,
+        test_size=test_frac,
+        stratify=y,
+        shuffle=True,
+        random_state=42
+    )
+
+    # Val aus Rest
+    val_rel = val_frac / (1.0 - test_frac)
+    train_idx, val_idx = train_test_split(
+        trainval_idx,
+        test_size=val_rel,
+        stratify=[y[i] for i in trainval_idx],
+        shuffle=True,
+        random_state=42
+    )
+
+    # Datasets mit Transforms
+    train_data = Subset( torchvision.datasets.ImageFolder(root=full_path, transform=Train_Trans_Form), train_idx )
+    val_data = Subset( torchvision.datasets.ImageFolder(root=full_path, transform=Val_Trans_Form), val_idx )
+    test_data = Subset( torchvision.datasets.ImageFolder(root=full_path, transform=Val_Trans_Form), test_idx )
 
 
-def LoaderErtellen():
-    global train_loader, val_loader, train_data, val_data
+def LoaderErstellen():
+    global train_loader, val_loader, test_loader, train_data, val_data, test_data
     TomlLeser = TomlReader.GetTomlReader()
-    BätchZeis = TomlLeser.get_value("batch_size")
 
-    NumWorkers = TomlLeser.get_value("num_workers")
-    PinMemory = TomlLeser.get_value("pin_memory")
+    batch_size = TomlLeser.get_value("batch_size")
+    num_workers = TomlLeser.get_value("num_workers")
+    pin_memory  = TomlLeser.get_value("pin_memory")
+    use_ws      = TomlLeser.get_value("use_weighted_sampler")  # bool
 
-    # Seltene Klassen(Krankheiten) erhalten höhere Gewichtung, damit sie im Training gleich oft representiert werden
-    targets = [train_data.dataset.targets[i] for i in train_data.indices]
-    class_counts = np.bincount(targets)
-    class_weights = 1. / class_counts
-    sample_weights = [class_weights[t] for t in targets]
-    sampler = WeightedRandomSampler(sample_weights, num_samples=len(sample_weights), replacement=True)
+    # prefetch/persistent nur sinnvoll bei num_workers>0
+    persistent = bool(num_workers and num_workers > 0)
+    prefetch   = 2 if persistent else None
 
-    # Erstellen der DataLoader für Training und Validierung
-    train_loader = DataLoader(train_data, batch_size=BätchZeis, shuffle=False, num_workers=NumWorkers, pin_memory=PinMemory, prefetch_factor=6, persistent_workers=True, sampler=sampler)
-    val_loader = DataLoader(val_data, batch_size=BätchZeis, shuffle=True, num_workers=NumWorkers, pin_memory=PinMemory, prefetch_factor=6, persistent_workers=True)
+    sampler = None
+    shuffle = True
+
+    if use_ws:
+        # Seltene Klassen häufiger samplen
+        targets = [train_data.dataset.targets[i] for i in train_data.indices]
+        class_counts = np.bincount(targets)
+        # Schutz vor 0-Division
+        class_counts[class_counts == 0] = 1
+        class_weights = 1.0 / class_counts
+        sample_weights = [float(class_weights[t]) for t in targets]
+        sampler = WeightedRandomSampler(sample_weights,
+                                        num_samples=len(sample_weights),
+                                        replacement=True)
+        shuffle = False  # Sampler und Shuffle schließen sich aus
+
+    train_loader = DataLoader(train_data,batch_size=batch_size, shuffle=shuffle, sampler=sampler, num_workers=num_workers, pin_memory=pin_memory, persistent_workers=persistent, **({"prefetch_factor": prefetch} if prefetch else {}) )
+    val_loader = DataLoader( val_data, batch_size=batch_size, shuffle=False, num_workers=num_workers, pin_memory=pin_memory, persistent_workers=persistent, **({"prefetch_factor": prefetch} if prefetch else {}) )
+    test_loader = DataLoader(test_data, batch_size=batch_size, shuffle=False, num_workers=num_workers, pin_memory=pin_memory, persistent_workers=persistent, **({"prefetch_factor": prefetch} if prefetch else {}) )
+
 
 
 class SEBlock(nn.Module):
@@ -255,9 +279,37 @@ class ResidualNet(nn.Module):
         x = self.fc(x)
         return x
 
+
 def resnet18(num_classes, use_se=False, reduction=16, dropout_p=0):
     TomlLeser = TomlReader.GetTomlReader()
-    return ResidualNet(BasicBlock, TomlLeser.get_value("blocks"), num_classes, use_se=TomlLeser.get_value("use_se"), reduction=reduction, dropout_p=dropout_p)
+    pretrained = bool(TomlLeser.get_value("pretrained"))
+
+    if pretrained:
+        print("Lade vortrainiertes Modell...")
+        # torchvision-ResNet18 mit ImageNet-Weights laden und FC anpassen
+        try:
+            weights = models.ResNet18_Weights.DEFAULT  # torchvision>=0.13
+            base = models.resnet18(weights=weights)
+        except Exception:
+            base = models.resnet18(pretrained=True)    # Fallback für ältere Versionen
+
+        in_features = base.fc.in_features
+        base.fc = nn.Sequential(
+            nn.Dropout(p=dropout_p if dropout_p else TomlLeser.get_value("dropout_p")),
+            nn.Linear(in_features, num_classes)
+        )
+        return base
+    else:
+        # Dein eigenes ResidualNet wie bisher
+        return ResidualNet(
+            BasicBlock,
+            TomlLeser.get_value("blocks"),
+            num_classes,
+            use_se=TomlLeser.get_value("use_se"),
+            reduction=reduction,
+            dropout_p=dropout_p if dropout_p else TomlLeser.get_value("dropout_p"),
+        )
+
 
 def get_device():
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -281,12 +333,17 @@ def Model_optimieren(model):
 
 # Training
 def train_model(model, num_epochs, device):
-    global train_loader, val_loader, optimizer, scheduler, TomlReader
+    global train_loader, val_loader, test_loader, optimizer, scheduler, TomlReader
     
     TomlLeser = TomlReader.GetTomlReader()
     # Verlustfunktion und Optimizer
     criterion = nn.CrossEntropyLoss(label_smoothing=float(TomlLeser.get_value("label_smoothing")))  # Für Mehrklassen-Klassifikation. Erwartet Labels als Ganzzahlen (0, 1, ..., num_classes-1)
     # criterion = nn.BCELoss()  # Für binäre Klassifikation. Erwartet Labels als Float (0.0 oder 1.0)
+
+    # Plotvariablen
+    train_accs = []
+    val_accs = []
+    test_accs = []
 
     for epoch in range(num_epochs):
         start_time = time.time()
@@ -295,6 +352,8 @@ def train_model(model, num_epochs, device):
         correct = 0
         total = 0
         
+        # Training
+
         print(f"Trainingsstart: {datetime.datetime.now().strftime("%H:%M:%S")} ")
         for images, labels in train_loader:
             images = images.to(device)
@@ -317,6 +376,10 @@ def train_model(model, num_epochs, device):
         
         train_loss = running_loss / len(train_loader)
         train_accuracy = 100 * correct / total
+        train_accs.append(train_accuracy)
+
+
+        # Validation
 
         print(f"Validierungsstart: {datetime.datetime.now().strftime("%H:%M:%S")} ")
         model.eval()
@@ -342,6 +405,34 @@ def train_model(model, num_epochs, device):
 
         val_loss /= len(val_loader.dataset)
         val_accuracy = 100 * val_correct / val_total
+        val_accs.append(val_accuracy)
+
+        # Testing
+
+        print(f"Teststart: {datetime.datetime.now().strftime("%H:%M:%S")} ")
+        test_loss = 0.0
+        test_correct = 0
+        test_total = 0
+        
+        with torch.no_grad():
+            for images, labels in test_loader:
+
+                images = images.to(device, dtype=torch.float32)
+                labels = labels.to(device)
+
+                #images = images.view(images.size(0), -1)
+                outputs = model(images)
+                loss = criterion(outputs, labels)
+
+                test_loss += loss.item() * images.size(0)
+                _, predicted = torch.max(outputs.data, 1)
+                test_total += labels.size(0)
+                test_correct += (predicted == labels).sum().item()    
+
+
+        test_loss /= len(test_loader.dataset)
+        test_accuracy = 100 * test_correct / test_total
+        test_accs.append(test_accuracy)
 
         #scheduler.step()
 
@@ -353,6 +444,7 @@ def train_model(model, num_epochs, device):
             f"Train Acc: {train_accuracy:.2f}% "
             f"Val Loss: {val_loss:.4f} "
             f"Val Acc: {val_accuracy:.2f}% "
+            f"Test Acc: {test_accuracy:.2f}% "
             f"Zeit: {elapsed:.2f}s "
             f"LR: {optimizer.param_groups[0]["lr"]}"
             
@@ -365,12 +457,12 @@ def train_model(model, num_epochs, device):
                         f"Train Acc: {train_accuracy:.2f}%, " +
                         f"Val Loss: {val_loss:.4f}, " +
                         f"Val Acc: {val_accuracy:.2f}%, " +
+                        f"Test Acc: {test_accuracy:.2f}% " +
                         f"Zeit: {elapsed:.2f}s " +
                         f"LR: {optimizer.param_groups[0]["lr"]}"
                         )
-    
         
-
+    Protokoll.ProtokollHandler.plot_metrics(PkH, train_accs, val_accs, test_accs)
 
 # Modell speichern
 def Speichern_modell(model):

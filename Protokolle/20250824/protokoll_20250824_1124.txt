@@ -1,0 +1,83 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 20250824 11:24:39
+========================================
+
+
+--- TRAINING ---
+
+11:25:39 Epoch [1/10], Train Loss: 1.1071, Train Acc: 39.98%, Val Loss: 0.9661, Val Acc: 55.67%, Test Acc: 53.45% Zeit: 59.68s LR: 7.5e-05
+11:25:48 Epoch [2/10], Train Loss: 1.0753, Train Acc: 43.42%, Val Loss: 0.9951, Val Acc: 54.68%, Test Acc: 53.69% Zeit: 8.43s LR: 7.5e-05
+11:25:56 Epoch [3/10], Train Loss: 1.0596, Train Acc: 44.74%, Val Loss: 1.2423, Val Acc: 54.68%, Test Acc: 53.69% Zeit: 8.42s LR: 7.5e-05
+11:26:05 Epoch [4/10], Train Loss: 1.0413, Train Acc: 46.48%, Val Loss: 1.0387, Val Acc: 59.36%, Test Acc: 55.42% Zeit: 8.37s LR: 7.5e-05
+11:26:13 Epoch [5/10], Train Loss: 1.0114, Train Acc: 47.59%, Val Loss: 1.0949, Val Acc: 59.11%, Test Acc: 56.90% Zeit: 8.39s LR: 7.5e-05
+11:26:22 Epoch [6/10], Train Loss: 1.0227, Train Acc: 48.65%, Val Loss: 1.0736, Val Acc: 54.93%, Test Acc: 53.94% Zeit: 8.37s LR: 7.5e-05
+11:26:30 Epoch [7/10], Train Loss: 1.0167, Train Acc: 49.50%, Val Loss: 1.0309, Val Acc: 57.14%, Test Acc: 55.91% Zeit: 8.45s LR: 7.5e-05
+11:26:39 Epoch [8/10], Train Loss: 0.9959, Train Acc: 51.24%, Val Loss: 1.1349, Val Acc: 59.36%, Test Acc: 56.65% Zeit: 8.48s LR: 7.5e-05
+11:26:47 Epoch [9/10], Train Loss: 0.9977, Train Acc: 52.09%, Val Loss: 1.1511, Val Acc: 51.72%, Test Acc: 52.46% Zeit: 8.34s LR: 7.5e-05
+11:26:56 Epoch [10/10], Train Loss: 1.0034, Train Acc: 50.82%, Val Loss: 1.1852, Val Acc: 58.37%, Test Acc: 56.40% Zeit: 8.43s LR: 7.5e-05
+
+
+--- TRAININGSPARAMETER ---
+
+11:26:56 
+Anzahl trainierter Klassen = 3
+
+Anzahl trainierter Bilder = 2703
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.85, 1.0]
+RandomResizedCrop_ratio = [0.95, 1.05]
+RandomHorizontalFlip_p = 0.5
+RandomVerticalFlip_p = 0.1
+RandomRotation = 15
+RandomAffine_degrees = 15
+RandomAffine_translate = [0.05, 0.05]
+RandomAffine_scale = [0.95, 1.05]
+RandomAffine_shear = 5
+RandomPerspective_distortion_scale = 0.2
+RandomPerspective_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue = 0.05
+GaussianBlur_kernel_size = 3
+GaussianBlur_sigma = [0.1, 1.0]
+RandomGrayscale_p = 0.05
+RandomInvert_p = 0.02
+warmup_epochs = 5
+num_epochs = 10
+batch_size = 32
+num_workers = 6
+pin_memory = true
+learning_rate = 5e-4
+dropout = 0.35
+min_photos = 0
+max_photos = 0
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 1.5e-3
+label_smoothing = 0.08
+blocks = [1, 1, 1, 1]
+use_se = false
+train_split = 0.70
+val_split   = 0.15
+test_split  = 0.15
+
+--- DATENSATZ ---
+
+Acne: 658
+Actinic_Keratosis: 831
+Benign_tumors: 1214

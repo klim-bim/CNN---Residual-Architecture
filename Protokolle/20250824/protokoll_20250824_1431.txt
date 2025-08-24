@@ -1,0 +1,113 @@
+
+========================================
+   PROTOKOLLSTART
+   Datum & Uhrzeit: 20250824 14:31:41
+========================================
+
+
+--- TRAINING ---
+
+14:33:03 Epoch [1/30], Train Loss: 3.0784, Train Acc: 8.37%, Val Loss: 3.0493, Val Acc: 9.16%, Test Acc: 8.77% Zeit: 81.31s LR: 0.00375
+14:34:07 Epoch [2/30], Train Loss: 2.9140, Train Acc: 13.02%, Val Loss: 2.9187, Val Acc: 13.91%, Test Acc: 13.57% Zeit: 64.57s LR: 0.00375
+14:35:12 Epoch [3/30], Train Loss: 2.8186, Train Acc: 15.05%, Val Loss: 2.7662, Val Acc: 16.07%, Test Acc: 17.69% Zeit: 64.57s LR: 0.00375
+14:36:18 Epoch [4/30], Train Loss: 2.7636, Train Acc: 16.73%, Val Loss: 3.0250, Val Acc: 14.36%, Test Acc: 13.33% Zeit: 66.56s LR: 0.00375
+14:37:23 Epoch [5/30], Train Loss: 2.7599, Train Acc: 16.06%, Val Loss: 2.7961, Val Acc: 15.48%, Test Acc: 13.52% Zeit: 64.82s LR: 0.00375
+14:38:28 Epoch [6/30], Train Loss: 2.7068, Train Acc: 19.14%, Val Loss: 2.7111, Val Acc: 17.98%, Test Acc: 19.26% Zeit: 64.65s LR: 0.00375
+14:39:32 Epoch [7/30], Train Loss: 2.6661, Train Acc: 19.97%, Val Loss: 2.7191, Val Acc: 17.59%, Test Acc: 17.79% Zeit: 64.66s LR: 0.00375
+14:40:37 Epoch [8/30], Train Loss: 2.6193, Train Acc: 22.02%, Val Loss: 2.6737, Val Acc: 20.48%, Test Acc: 20.19% Zeit: 64.67s LR: 0.00375
+14:41:42 Epoch [9/30], Train Loss: 2.5877, Train Acc: 22.77%, Val Loss: 2.6407, Val Acc: 20.53%, Test Acc: 20.53% Zeit: 65.25s LR: 0.00375
+14:42:48 Epoch [10/30], Train Loss: 2.5636, Train Acc: 23.58%, Val Loss: 2.6346, Val Acc: 20.58%, Test Acc: 22.93% Zeit: 65.24s LR: 0.00375
+14:43:53 Epoch [11/30], Train Loss: 2.5284, Train Acc: 25.12%, Val Loss: 2.7204, Val Acc: 18.37%, Test Acc: 18.28% Zeit: 65.45s LR: 0.00375
+14:44:59 Epoch [12/30], Train Loss: 2.4844, Train Acc: 26.57%, Val Loss: 2.6516, Val Acc: 19.70%, Test Acc: 20.14% Zeit: 65.60s LR: 0.00375
+14:46:04 Epoch [13/30], Train Loss: 2.4435, Train Acc: 27.95%, Val Loss: 2.5836, Val Acc: 22.34%, Test Acc: 21.51% Zeit: 65.08s LR: 0.00375
+14:47:09 Epoch [14/30], Train Loss: 2.3944, Train Acc: 30.13%, Val Loss: 2.6900, Val Acc: 21.56%, Test Acc: 21.95% Zeit: 64.96s LR: 0.00375
+14:48:14 Epoch [15/30], Train Loss: 2.3545, Train Acc: 31.99%, Val Loss: 2.6170, Val Acc: 23.37%, Test Acc: 23.37% Zeit: 64.95s LR: 0.00375
+14:49:19 Epoch [16/30], Train Loss: 2.2914, Train Acc: 33.95%, Val Loss: 2.5012, Val Acc: 25.82%, Test Acc: 26.02% Zeit: 64.93s LR: 0.00375
+14:50:24 Epoch [17/30], Train Loss: 2.2624, Train Acc: 35.09%, Val Loss: 2.5816, Val Acc: 25.38%, Test Acc: 22.68% Zeit: 64.94s LR: 0.00375
+14:51:29 Epoch [18/30], Train Loss: 2.2008, Train Acc: 37.88%, Val Loss: 2.4536, Val Acc: 27.93%, Test Acc: 27.49% Zeit: 65.02s LR: 0.00375
+14:52:33 Epoch [19/30], Train Loss: 2.1321, Train Acc: 40.67%, Val Loss: 2.4755, Val Acc: 28.52%, Test Acc: 27.14% Zeit: 64.92s LR: 0.00375
+14:53:38 Epoch [20/30], Train Loss: 2.0929, Train Acc: 40.77%, Val Loss: 2.4935, Val Acc: 28.27%, Test Acc: 26.90% Zeit: 64.95s LR: 0.00375
+14:54:43 Epoch [21/30], Train Loss: 2.0085, Train Acc: 44.96%, Val Loss: 2.4350, Val Acc: 30.28%, Test Acc: 27.88% Zeit: 64.96s LR: 0.00375
+14:55:49 Epoch [22/30], Train Loss: 1.9619, Train Acc: 46.26%, Val Loss: 2.5812, Val Acc: 28.12%, Test Acc: 26.26% Zeit: 65.13s LR: 0.00375
+14:56:54 Epoch [23/30], Train Loss: 1.8873, Train Acc: 49.61%, Val Loss: 2.3371, Val Acc: 33.12%, Test Acc: 32.88% Zeit: 65.52s LR: 0.00375
+14:57:59 Epoch [24/30], Train Loss: 1.8131, Train Acc: 52.05%, Val Loss: 2.5078, Val Acc: 33.07%, Test Acc: 30.18% Zeit: 65.40s LR: 0.00375
+14:59:05 Epoch [25/30], Train Loss: 1.7310, Train Acc: 55.12%, Val Loss: 2.3700, Val Acc: 33.81%, Test Acc: 32.73% Zeit: 65.65s LR: 0.00375
+15:00:10 Epoch [26/30], Train Loss: 1.6511, Train Acc: 58.53%, Val Loss: 2.4975, Val Acc: 31.90%, Test Acc: 32.34% Zeit: 65.34s LR: 0.00375
+15:01:16 Epoch [27/30], Train Loss: 1.5792, Train Acc: 61.87%, Val Loss: 2.4053, Val Acc: 34.84%, Test Acc: 36.80% Zeit: 65.40s LR: 0.00375
+15:02:21 Epoch [28/30], Train Loss: 1.5073, Train Acc: 65.51%, Val Loss: 2.2544, Val Acc: 38.51%, Test Acc: 38.41% Zeit: 65.36s LR: 0.00375
+15:03:26 Epoch [29/30], Train Loss: 1.3908, Train Acc: 69.43%, Val Loss: 2.4601, Val Acc: 35.37%, Test Acc: 34.54% Zeit: 64.59s LR: 0.00375
+15:04:30 Epoch [30/30], Train Loss: 1.3449, Train Acc: 71.60%, Val Loss: 2.3682, Val Acc: 38.76%, Test Acc: 36.55% Zeit: 64.66s LR: 0.00375
+
+
+--- TRAININGSPARAMETER ---
+
+15:04:31 
+Anzahl trainierter Klassen = 21
+
+Anzahl trainierter Bilder = 13603
+EntferneWasserzeichen = false
+WrModelPfad = "./models/wrm.pth"
+VortrainiertesModell = false
+dataset_path = "pacificrm/skindiseasedataset"
+data_dir = "./skindisease_custom"
+train_data_path = "./skindisease_custom/SkinDisease/SkinDisease/train"
+test_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+val_data_path = "./skindisease_custom/SkinDisease/SkinDisease/test"
+config_path = "./Konfig.toml"
+Modelpfad_ausgehend = "./models/drskinner_model2.pth"
+Resize = 256
+CenterCrop = 224
+RandomResizedCrop_scale = [0.8, 1.0]
+RandomResizedCrop_ratio = [0.9, 1.1]
+RandomHorizontalFlip_p = 0.5
+ColorJitter_brightness = 0.2
+ColorJitter_contrast   = 0.2
+ColorJitter_saturation = 0.2
+ColorJitter_hue        = 0.02
+RandomErasing_p    = 0.25
+RandomErasing_scale = [0.02, 0.10]
+warmup_epochs = 5
+num_epochs = 30
+batch_size = 64
+num_workers = 2
+pin_memory = true
+learning_rate = 2.5e-2
+dropout = 0.25
+min_photos = 0
+max_photos = 0
+test_size = 0.2
+start_factor = 0.15
+end_factor = 1.0
+weight_decay = 1.5e-3
+label_smoothing = 0.08
+blocks = [2, 2, 2, 2]
+use_se = false
+train_split = 0.70
+val_split   = 0.15
+test_split  = 0.15
+pretrained = false
+use_weighted_sampler = true
+
+--- DATENSATZ ---
+
+Acne: 658
+Actinic_Keratosis: 831
+Benign_tumors: 1214
+Bullous: 559
+Candidiasis: 275
+DrugEruption_größer 600 aber Müll: 608
+Eczema: 1122
+Infestations_Bites: 584
+Lichen: 614
+Lupus: 345
+Moles: 401
+Psoriasis: 908
+Rosacea: 282
+Seborrh_Keratoses: 506
+SkinCancer: 770
+Sun_Sunlight_Damage: 346
+Tinea: 1025
+Vascular_Tumors: 603
+Vasculitis: 513
+Vitiligo_größer 600, aber Müll: 795
+Warts: 644
